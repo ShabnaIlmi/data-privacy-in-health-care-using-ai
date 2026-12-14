@@ -1,0 +1,97 @@
+{
+  "n_hospitals": 5,
+  "local": {
+    "mean_test_auroc": 0.4715629033276093,
+    "mean_test_auprc": 0.36777181196862707,
+    "hyperparameters": {
+      "lr": 0.001,
+      "batch": 256,
+      "hidden": 0
+    },
+    "train_time_sec": 1.2
+  },
+  "central": {
+    "mean_test_auroc": 0.48354340648458294,
+    "mean_test_auprc": 0.3695358750210945,
+    "hyperparameters": {
+      "lr": 0.001,
+      "batch": 256,
+      "hidden": 0
+    },
+    "train_time_sec": 0.1,
+    "improves_on_local": 4,
+    "significantly_better": 0,
+    "significantly_worse": 0,
+    "pooled_val_auroc": 0.6503941011950165
+  },
+  "fedavg": {
+    "mean_test_auroc": 0.47541463982640453,
+    "mean_test_auprc": 0.3665848451888712,
+    "hyperparameters": {
+      "lr": 0.001,
+      "batch": 256,
+      "hidden": 0
+    },
+    "train_time_sec": 0.1,
+    "improves_on_local": 3,
+    "significantly_better": 0,
+    "significantly_worse": 0,
+    "eps_min": 0.0,
+    "eps_median": 0.0,
+    "eps_max": 0.0
+  },
+  "central_dp": {
+    "mean_test_auroc": 0.4604518792754087,
+    "mean_test_auprc": 0.34545895953959893,
+    "hyperparameters": {
+      "noise_multiplier": 1.0,
+      "clip": 10.0,
+      "lr": 0.001,
+      "batch": 256,
+      "hidden": 0
+    },
+    "train_time_sec": 1.3,
+    "improves_on_local": 4,
+    "significantly_better": 0,
+    "significantly_worse": 0,
+    "epsilon": 5.7644582193843155,
+    "epoch": 3,
+    "pooled_val_auroc": 0.5717009916094583
+  },
+  "fed_dp_global": {
+    "mean_test_auroc": 0.4981556896262779,
+    "mean_test_auprc": 0.37164411274266784,
+    "hyperparameters": {
+      "noise_multiplier": 1.0,
+      "clip": 10.0,
+      "lr": 0.001,
+      "batch": 256,
+      "hidden": 0
+    },
+    "train_time_sec": 1.7,
+    "improves_on_local": 3,
+    "significantly_better": 0,
+    "significantly_worse": 0,
+    "eps_min": 8.98173773631313,
+    "eps_median": 8.98173773631313,
+    "eps_max": 9.009958991683897
+  },
+  "fed_dp_local": {
+    "mean_test_auroc": 0.5017834670775847,
+    "mean_test_auprc": 0.3718333402904978,
+    "hyperparameters": {
+      "noise_multiplier": 1.0,
+      "clip": 0.1,
+      "lr": 0.001,
+      "batch": 256,
+      "hidden": 0
+    },
+    "train_time_sec": 2.4,
+    "improves_on_local": 4,
+    "significantly_better": 0,
+    "significantly_worse": 0,
+    "eps_min": 8.98173773631313,
+    "eps_median": 8.98173773631313,
+    "eps_max": 9.009958991683897
+  }
+}

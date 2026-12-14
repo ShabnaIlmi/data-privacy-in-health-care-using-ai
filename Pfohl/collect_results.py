@@ -2,7 +2,7 @@ import glob, json, os
 import pandas as pd
 
 rows = []
-for path in glob.glob("final_*/*_summary.json"):
+for path in glob.glob("Results/final_*/*_summary.json"):    
     folder = os.path.basename(os.path.dirname(path))
     run = os.path.basename(path).replace("_summary.json", "")
     with open(path) as fh:
