@@ -1,0 +1,33 @@
+{
+  "n_hospitals": 5,
+  "central_dp": {
+    "mean_test_auroc": 0.6790329169740935,
+    "mean_test_auprc": 0.5480441199640133,
+    "hyperparameters": {
+      "noise_multiplier": 1.0,
+      "clip": 0.1,
+      "lr": 0.01,
+      "batch": 64,
+      "hidden": 0
+    },
+    "train_time_sec": 187.4,
+    "epsilon": 69.13690827595649,
+    "epoch": 16,
+    "pooled_val_auroc": 0.7573099415204678
+  },
+  "fed_dp_global": {
+    "mean_test_auroc": 0.607939032644915,
+    "mean_test_auprc": 0.4260885096412405,
+    "hyperparameters": {
+      "noise_multiplier": 1.0,
+      "clip": 1.0,
+      "lr": 0.01,
+      "batch": 64,
+      "hidden": 0
+    },
+    "train_time_sec": 204.6,
+    "eps_min": 76.83713848516476,
+    "eps_median": 80.72324979715391,
+    "eps_max": 129.15103777894888
+  }
+}

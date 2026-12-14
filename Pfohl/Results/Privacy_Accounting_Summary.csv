@@ -1,7 +1,7 @@
-method,epsilon_mean,eps_min_mean,eps_max_mean,eps_max_observed,delta
-local,N/A,N/A,N/A,N/A,N/A
-central,N/A,N/A,N/A,N/A,N/A
-fedavg,N/A,N/A,N/A,N/A,N/A
-central_dp,9.8222,N/A,N/A,N/A,0.0000
-fed_dp_global,N/A,10.4263,17.0518,19.0536,0.0000
-fed_dp_local,N/A,18.0656,37.2481,37.2481,0.0000
+method,n_runs,epsilon_mean,eps_min_mean,eps_max_mean,eps_max_observed,delta,accounting_scope
+local,5,N/A,N/A,N/A,N/A,N/A,No finite DP guarantee established
+central,5,N/A,N/A,N/A,N/A,N/A,No finite DP guarantee established
+fedavg,5,N/A,N/A,N/A,N/A,N/A,No finite DP guarantee established
+central_dp,5,69.1369,N/A,N/A,69.1369,1e-5,Composed central DP candidate training trials
+fed_dp_global,5,N/A,76.8371,129.1510,129.1510,1e-5,Per-client composed DP candidate training trials
+fed_dp_local,5,N/A,18.0656,37.2481,37.2481,1e-5,Per-client clipping trials and federated training

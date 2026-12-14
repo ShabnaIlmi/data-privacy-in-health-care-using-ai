@@ -1,0 +1,9 @@
+file,method,n_members,n_nonmembers,attack_auc,attack_advantage
+Results\seeds\seed_2\prolonged_los_lr_test_predictions.npz,central,197,197,0.5839882501481615,0.16751269035532995
+Results\seeds\seed_2\prolonged_los_lr_test_predictions.npz,central_dp,197,197,0.5326084155737072,0.10152284263959391
+Results\seeds\seed_2\prolonged_los_lr_test_predictions.npz,fed_dp_global,197,197,0.4875415496405473,0.060913705583756333
+Results\seeds\seed_2\prolonged_los_lr_test_predictions.npz,fedavg,197,197,0.5712850112087402,0.16751269035532995
+Results\seeds\seed_2\prolonged_los_lr_test_predictions.npz,local,197,197,0.7132623875905074,0.3147208121827411
+Results\corrected_dp_seeds\seed_2\prolonged_los_lr_test_predictions.npz,central_dp,197,197,0.5233322167538458,0.09644670050761422
+Results\corrected_dp_seeds\seed_2\prolonged_los_lr_test_predictions.npz,fed_dp_global,197,197,0.47939910845422457,0.035532994923857864
+Results\corrected_local_seeds\seed_2\prolonged_los_lr_test_predictions.npz,fed_dp_local,197,197,0.5014300806513953,0.11675126903553298

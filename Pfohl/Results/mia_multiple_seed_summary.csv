@@ -1,0 +1,7 @@
+method,n_runs,attack_auc_mean,attack_auc_std,advantage_mean,advantage_std
+central,5,0.5937,0.0140,0.1797,0.0226
+central_dp,5,0.5279,0.0188,0.1117,0.0283
+fed_dp_global,5,0.4911,0.0082,0.0761,0.0251
+fed_dp_local,5,0.4961,0.0071,0.0832,0.0237
+fedavg,5,0.5583,0.0164,0.1350,0.0270
+local,5,0.6797,0.0208,0.2690,0.0313
