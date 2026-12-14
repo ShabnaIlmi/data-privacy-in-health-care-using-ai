@@ -1,0 +1,79 @@
+{
+  "n_hospitals": 5,
+  "local": {
+    "mean_test_auroc": 0.5600889197948022,
+    "mean_test_auprc": 0.3881821200912835,
+    "hyperparameters": {
+      "lr": 0.01,
+      "batch": 256,
+      "hidden": 0
+    },
+    "train_time_sec": 7.0
+  },
+  "central": {
+    "mean_test_auroc": 0.7106216115039644,
+    "mean_test_auprc": 0.5713207754490679,
+    "hyperparameters": {
+      "lr": 0.01,
+      "batch": 256,
+      "hidden": 0
+    },
+    "train_time_sec": 4.8,
+    "improves_on_local": 5,
+    "significantly_better": 2,
+    "significantly_worse": 0,
+    "pooled_val_auroc": 0.7651919654207983
+  },
+  "fedavg": {
+    "mean_test_auroc": 0.6907428519193225,
+    "mean_test_auprc": 0.5552606315305555,
+    "hyperparameters": {
+      "lr": 0.01,
+      "batch": 256,
+      "hidden": 0
+    },
+    "train_time_sec": 7.9,
+    "improves_on_local": 5,
+    "significantly_better": 1,
+    "significantly_worse": 0,
+    "eps_min": 0.0,
+    "eps_median": 0.0,
+    "eps_max": 0.0
+  },
+  "central_dp": {
+    "mean_test_auroc": 0.6718406103700223,
+    "mean_test_auprc": 0.48548170411105185,
+    "hyperparameters": {
+      "noise_multiplier": 1.0,
+      "clip": 0.1,
+      "lr": 0.01,
+      "batch": 64,
+      "hidden": 0
+    },
+    "train_time_sec": 195.3,
+    "improves_on_local": 4,
+    "significantly_better": 0,
+    "significantly_worse": 0,
+    "epsilon": 7.131905181722917,
+    "epoch": 24,
+    "pooled_val_auroc": 0.759344012204424
+  },
+  "fed_dp_global": {
+    "mean_test_auroc": 0.6449877791054262,
+    "mean_test_auprc": 0.4342721325356832,
+    "hyperparameters": {
+      "noise_multiplier": 1.0,
+      "clip": 10.0,
+      "lr": 0.01,
+      "batch": 64,
+      "hidden": 0
+    },
+    "train_time_sec": 195.5,
+    "improves_on_local": 3,
+    "significantly_better": 1,
+    "significantly_worse": 0,
+    "eps_min": 8.895031361534503,
+    "eps_median": 10.312195205286487,
+    "eps_max": 16.551306631449847
+  }
+}
