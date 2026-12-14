@@ -1,0 +1,11 @@
+item,true_value,recovered_from_gradient,exact
+y,0.0,0.0,True
+pain_left_arm,0.0,-0.0,True
+pain_right_arm,0.0,-0.0,True
+nausea,0.0,-0.0,True
+hypoperfusion,0.0,-0.0,True
+st_elevation,0.0,-0.0,True
+new_q_waves,0.0,-0.0,True
+st_depression,0.0,-0.0,True
+t_wave_inversion,0.0,-0.0,True
+sweating,1.0,1.0,True

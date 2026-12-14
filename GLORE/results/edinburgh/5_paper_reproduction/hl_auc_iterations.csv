@@ -1,0 +1,8 @@
+quantity,paper,ours,absdiff,match_reported_precision
+"HL statistic, equal-size deciles (paper Algorithm 1)",8.036,8.656301027274358,0.6203010272743583,False
+"HL p-value, equal-size deciles",0.43,0.3721140713088797,0.0578859286911203,False
+"HL statistic, quantile groups (ties kept together)",8.036,7.472955812231083,0.5630441877689165,False
+"HL p-value, quantile groups",0.43,0.2793115053661271,0.1506884946338729,False
+AUC (paper Algorithm 2),0.965,0.9654048895416893,0.0004048895416893794,True
+Newton-Raphson updates until max|change| < 1e-6,,8.0,,False
+"iterations if the final confirming update is not counted (convention, not a test)",7.0,7.0,0.0,

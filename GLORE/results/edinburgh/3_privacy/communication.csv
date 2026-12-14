@@ -1,0 +1,10 @@
+party,name,shape,messages,bytes
+server,beta,"(10,)",24,1920
+site,gradient,"(10,)",16,1280
+site,hessian,"(10, 10)",18,14400
+site,predictions,"(n_site,)",6,24072
+site,ranks,"(n_site,)",2,8024
+site,rank_sum,(),2,16
+site,n1_n0,"(2,)",2,32
+server,group_index,"(n_site,)",4,16048
+site,events_per_group,"(n_site,)",4,288

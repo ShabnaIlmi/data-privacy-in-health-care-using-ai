@@ -1,0 +1,70 @@
+# GLORE reproduction - configuration. All paths are relative to this file's folder.
+results: results
+
+# Part 1 - eICU-CRD Demo, reusing the group's shared processed files unchanged
+# (same admissions, 5 US-region sites, 80/10/10 split, seed 0, label = hospital mortality).
+eicu:
+  dir: data/eicu                # cohort.csv, features.npz, vocab.json (see SOURCE.txt)
+  label: mortality
+  # GLORE is unpenalized Newton-Raphson, so it cannot use all 3,539 shared columns
+  # (more columns than the 1,591 training admissions / 124 deaths). It uses this fixed
+  # subset, chosen before fitting. Reference levels (dropped): age_bin=0 or missing,
+  # gender Female or missing, any other admit source, any other unit type, and for
+  # labs "not in that bin / not measured". name: entry in vocab.json
+  features:
+    age_q2: age_bin=1
+    age_q3: age_bin=2
+    age_q4: age_bin=3
+    male: gender=Male
+    admit_ED: admitsource=Emergency Department
+    admit_floor: admitsource=Floor
+    admit_OR: admitsource=Operating Room
+    unit_medsurg: unittype=Med-Surg ICU
+    bun_high: lab_result=BUN_bin2
+    creatinine_high: lab_result=creatinine_bin2
+    wbc_high: lab_result=WBC x 1000_bin2
+    lactate_high: lab_result=lactate_bin2
+    glucose_high: lab_result=glucose_bin2
+    bicarbonate_low: lab_result=bicarbonate_bin0
+    sodium_low: lab_result=sodium_bin0
+    hgb_low: lab_result=Hgb_bin0
+    platelets_low: lab_result=platelets x 1000_bin0
+  # Used only by the separate script run_eicu_all_features.py (results/eicu_all_features/,
+  # not part of run_all.py): every shared column (3,539), same cohort, label and split. Plain GLORE cannot fit more columns than events (singular Hessian),
+  # so this run adds a ridge penalty on the server (GLORE extension, not in the paper).
+  # lambda: highest pooled validation AUROC (as the group's central model); local
+  # baselines: each site's own best lambda on its validation split (as the group's local).
+  all_features:
+    penalty_grid: [0.3, 1, 3, 10, 30, 100, 300]
+
+# Part 2 - UCI Heart Disease, 4 hospitals = 4 sites (processed files, UCI repository)
+uci:
+  dir: data/uci
+  sites:                        # site name: file
+    Cleveland: processed.cleveland.data
+    Hungary: processed.hungarian.data
+    Switzerland: processed.switzerland.data
+    VA_LongBeach: processed.va.data
+  seed: 0                       # 80/10/10 split per site, stratified by outcome
+  missing: impute               # impute (pooled train mean) | complete_case
+  zero_is_missing: [trestbps, chol]   # a value of 0 is impossible -> missing
+  # Features recorded at all four sites. Excluded: ca, thal, slope (mostly missing outside
+  # Cleveland), chol (0 for every Switzerland patient), fbs (61% missing at Switzerland),
+  # restecg (not in the agreed list). Chest pain cp -> 3 dummies, reference 4 = asymptomatic.
+  continuous: [age, trestbps, thalach, oldpeak]   # z-scored with pooled mean/SD
+  binary: [sex, exang]
+
+# Part 3 - Edinburgh myocardial infarction data (Kennedy et al. 1996), as used in the GLORE paper
+edinburgh:
+  file: data/edinburgh/edin.txt  # 1,253 rows: 9 binary features + y (MI), header "x,...,x,y"
+  site_a_rows: 627               # paper: "evenly partitioned (627 vs 626)", rows not stated; here
+                                 # first 627 rows = site A, rest = B (the fitted model does not
+                                 # depend on the partition, see 4_site_partitions/)
+  seed: 0                        # 80/10/10 split per site (comparison mode only)
+  # File column order -> paper feature. Unambiguous: with this mapping all 10 coefficients
+  # and all 10 standard errors equal the paper's Table 2 to 4 decimals.
+  columns: [pain_right_arm, nausea, hypoperfusion, st_elevation, new_q_waves,
+            st_depression, t_wave_inversion, sweating, pain_left_arm]
+  # model order = paper Table 2 order
+  features: [pain_left_arm, pain_right_arm, nausea, hypoperfusion, st_elevation,
+             new_q_waves, st_depression, t_wave_inversion, sweating]

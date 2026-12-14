@@ -1,0 +1,78 @@
+{
+  "features": [
+    "age",
+    "sex",
+    "cp_typical",
+    "cp_atypical",
+    "cp_nonanginal",
+    "trestbps",
+    "thalach",
+    "oldpeak",
+    "exang"
+  ],
+  "n_features": 9,
+  "paper_mode": {
+    "n": 920,
+    "events": 509,
+    "iterations": 6,
+    "auc": 0.8819090913436489,
+    "hl_equal": 4.633268589412475,
+    "hl_equal_p": 0.7959566756615455,
+    "hl_quantile": 4.633268589412475,
+    "hl_quantile_p": 0.7959566756615455,
+    "max_absdiff_beta_central": 9.992007221626409e-16,
+    "max_absdiff_se_central": 5.551115123125783e-17
+  },
+  "comparison_mode": {
+    "iterations": 6,
+    "train_in_sample": {
+      "auc": 0.8897232875891412,
+      "hl_equal": 9.137547900618568,
+      "hl_equal_p": 0.33082587356983967,
+      "hl_quantile": 7.9082941737441805,
+      "hl_quantile_p": 0.44247920224678394
+    },
+    "n_sites": 4,
+    "mean_test_auroc": 0.8376455845496092,
+    "mean_test_auprc": 0.887350568534779,
+    "epsilon": "no DP (exact, noise-free)",
+    "local_estimable": 3,
+    "improves_on_local": 0,
+    "significantly_better": 0,
+    "significantly_worse": 1,
+    "pooled_test": {
+      "site": "pooled",
+      "n_train": 735,
+      "n_train_pos": 407,
+      "n_test": 92,
+      "n_test_pos": 50,
+      "glore_auroc": 0.8223809523809523,
+      "glore_auroc_lo": 0.7393605557245646,
+      "glore_auroc_hi": 0.90540134903734,
+      "glore_auprc": 0.8682984145265875,
+      "glore_accuracy": 0.6847826086956522,
+      "glore_f1": 0.6947368421052632,
+      "glore_brier": 0.18119845216127206,
+      "glore_hl": 15.715406140856434,
+      "glore_hl_p": 0.04663945637818914
+    },
+    "comms": {
+      "rounds": 13,
+      "messages": 148,
+      "bytes": 87056
+    },
+    "fit_seconds": 0.0015047999913804233
+  },
+  "membership_inference": {
+    "n_members": 92,
+    "n_nonmembers": 92,
+    "attack_auc": 0.5187854442344045,
+    "attack_advantage": 0.11956521739130443
+  },
+  "leakage_demo_all_recovered": true,
+  "partition_fit_seconds": {
+    "1 site (pooled)": 0.0013423999771475792,
+    "random 2 sites": 0.001277300005313009,
+    "4 real sites": 0.0014639999717473984
+  }
+}
