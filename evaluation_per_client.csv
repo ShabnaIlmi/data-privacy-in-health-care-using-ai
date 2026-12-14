@@ -1,0 +1,10 @@
+method,client,mean,std
+Single-site,1,0.678,0.086
+Single-site,2,0.353,0.146
+Single-site,3,0.652,0.098
+FedAvg,1,0.609,0.127
+FedAvg,2,0.377,0.099
+FedAvg,3,0.748,0.072
+CBFL,1,0.436,0.101
+CBFL,2,0.651,0.106
+CBFL,3,0.483,0.178
