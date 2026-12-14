@@ -1,0 +1,13 @@
+config,qis,transformations,checked,seconds,norm_ms
+"5-anonymity (0% supp., monotonic)",1,3,2,0.00023953899994921812,0.07984633331640605
+"recursive-(5,4)-diversity (5% supp., non-monotonic)",1,3,3,0.00031930000000102154,0.10643333333367384
+"5-anonymity (0% supp., monotonic)",2,6,5,0.00048757900003693067,0.04063158333641089
+"recursive-(5,4)-diversity (5% supp., non-monotonic)",2,6,6,0.0006992280000304163,0.05826900000253469
+"5-anonymity (0% supp., monotonic)",3,24,9,0.0008865620000051422,0.01231336111118253
+"recursive-(5,4)-diversity (5% supp., non-monotonic)",3,24,24,0.0037469210001290776,0.05204056944623719
+"5-anonymity (0% supp., monotonic)",4,72,14,0.00168454700019538,0.00584912152845618
+"recursive-(5,4)-diversity (5% supp., non-monotonic)",4,72,72,0.010878350999973918,0.037772052083242774
+"5-anonymity (0% supp., monotonic)",5,216,24,0.0036602590000711643,0.003389128703769597
+"recursive-(5,4)-diversity (5% supp., non-monotonic)",5,216,216,0.02692643499995029,0.02493188425921323
+"5-anonymity (0% supp., monotonic)",6,432,37,0.007226943999967261,0.002788172839493542
+"recursive-(5,4)-diversity (5% supp., non-monotonic)",6,432,432,0.0545902589999514,0.021061056712944212

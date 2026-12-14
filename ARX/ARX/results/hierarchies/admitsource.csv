@@ -1,0 +1,12 @@
+Acute Care/Floor;Within hospital;*
+Direct Admit;External;*
+Emergency Department;Emergency;*
+Floor;Within hospital;*
+ICU to SDU;Within hospital;*
+NA;NA;*
+Operating Room;Surgery;*
+Other Hospital;External;*
+Other ICU;Within hospital;*
+PACU;Surgery;*
+Recovery Room;Surgery;*
+Step-Down Unit (SDU);Within hospital;*
