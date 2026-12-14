@@ -1,0 +1,30 @@
+# eICU data (download from PhysioNet instead of committing it)
+eicu/
+*.csv.gz
+
+# Processed patient-level data made by prep_demo.py
+task_data/*/
+task_data/mortality.csv
+task_data/medications.csv
+task_data/diagnosis.csv
+task_data/physio.csv
+task_data/demographics.csv
+
+# Patient-level predictions and training outputs
+predictions/
+cbfl_task/
+avg_task/
+central_task/
+single_task/
+*.pt
+*.joblib
+avgembedding
+site_clusters
+
+# Logs and Python cache
+log_*.txt
+__pycache__/
+*.pyc
+
+# Zips
+*.zip
