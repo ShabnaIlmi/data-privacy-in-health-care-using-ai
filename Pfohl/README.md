@@ -1,4 +1,3 @@
-
 # Pfohl et al. (2019) — Adapted Federated Learning and Differential Privacy Reproduction
 
 ## 1. Project Overview
@@ -117,7 +116,7 @@ Record exact package versions:
 python -m pip freeze > requirements-lock.txt
 ```
 
-For a fresh environment, install compatible dependencies using the provided requirements files.
+For a fresh environment, create a virtual environment with a compatible Python interpreter, activate it and install compatible dependencies using `requirements.txt` and the recorded `requirements-lock.txt`. Exact installation compatibility on other platforms has not been verified.
 
 Cryptographically secure randomness is not enabled because a compatible torchcsprng binary was unavailable in the recorded environment.
 
@@ -136,7 +135,7 @@ python preprocess_eicu.py --eicu "C:\path\to\eicu-demo" --out data_demo --client
 
 Verify the resulting cohort and feature counts before comparing results.
 
-The original preprocessing invocation and raw dataset are not included in the final archive.
+The exact original preprocessing invocation has not been verified. Obtain the raw dataset separately under its applicable terms.
 
 Do not overwrite the existing processed dataset unnecessarily.
 
@@ -183,25 +182,24 @@ Raw healthcare data and individual predictions should not be published unless th
 - Repetitions per noise setting: 5
 
 
-## 8. Experimental Execution
+## 8. Experimental Execution and Version Consistency
 
-The following commands are intended for a fresh experimental run.
+The archived full results in Sections 11–14 were generated using earlier training code. The corrected DP runs included independent sampling and noise generators and composed accounting for candidate training trials.
 
-They are not required when the archived experiments are already complete.
+The current `pfohl_fl_dp.py` additionally expands the RDP order range and processes empty Poisson batches. These changes passed separate functional and quick integration tests, but the full archived experiments were not regenerated using them.
 
-Important: the archived full results were generated before the latest empty-batch handling and expanded RDP order-range changes. The newer implementation has been smoke-tested separately.
+Retain the exact historical training source and dependency records privately for reproducibility. The precise historical commit hash has not been verified. The available pre-empty-batch backup is not necessarily the exact historical version because it already contains the expanded RDP order range.
 
-Use the matching historical implementation when reproducing the archived experimental configuration. Running the latest implementation may produce different results.
+The following commands are for **new experiments using the current implementation**, not for recreating the exact archived numerical results. They write to `Results_new/` to preserve the archived `Results/` directory. The five runs use the same processed split; independent DP randomness means identical initialization seeds do not guarantee identical DP outputs.
 
-Do not overwrite the archived results when evaluating a modified training implementation.
-
+Run from the `Pfohl/` directory. Do not use `--quick` for full experiments.
 
 ### 8.1 Non-DP Experiments
 
 ```powershell
 foreach ($s in 0,1,2,3,4) {
 
-    python pfohl_fl_dp.py --data data_demo --out "Results\seeds\seed_$s" --task prolonged_los --model lr --experiments local central fedavg --seed $s
+    python pfohl_fl_dp.py --data data_demo --out "Results_new\seeds\seed_$s" --task prolonged_los --model lr --experiments local central fedavg --seed $s
 
     if ($LASTEXITCODE -ne 0) {
         throw "Non-DP experiment failed"
@@ -215,7 +213,7 @@ foreach ($s in 0,1,2,3,4) {
 ```powershell
 foreach ($s in 0,1,2,3,4) {
 
-    python pfohl_fl_dp.py --data data_demo --out "Results\corrected_dp_seeds\seed_$s" --task prolonged_los --model lr --experiments central_dp fed_dp_global --dp-noise 1.0 10.0 --seed $s
+    python pfohl_fl_dp.py --data data_demo --out "Results_new\corrected_dp_seeds\seed_$s" --task prolonged_los --model lr --experiments central_dp fed_dp_global --dp-noise 1.0 10.0 --seed $s
 
     if ($LASTEXITCODE -ne 0) {
         throw "DP experiment failed"
@@ -229,7 +227,7 @@ foreach ($s in 0,1,2,3,4) {
 ```powershell
 foreach ($s in 0,1,2,3,4) {
 
-    python pfohl_fl_dp.py --data data_demo --out "Results\corrected_local_seeds\seed_$s" --task prolonged_los --model lr --experiments fed_dp_local --lr 0.01 --batch 64 --seed $s
+    python pfohl_fl_dp.py --data data_demo --out "Results_new\corrected_local_seeds\seed_$s" --task prolonged_los --model lr --experiments fed_dp_local --lr 0.01 --batch 64 --seed $s
 
     if ($LASTEXITCODE -ne 0) {
         throw "Local DP experiment failed"
@@ -245,7 +243,7 @@ foreach ($s in 0,1,2,3,4) {
 
     foreach ($n in 0.5,1.0,2.0,5.0) {
 
-        python pfohl_fl_dp.py --data data_demo --out "Results\corrected_noise_seeds\noise_$n\seed_$s" --task prolonged_los --model lr --experiments fed_dp_global --dp-noise $n --dp-clip 10.0 --lr 0.01 --batch 64 --seed $s
+        python pfohl_fl_dp.py --data data_demo --out "Results_new\corrected_noise_seeds\noise_$n\seed_$s" --task prolonged_los --model lr --experiments fed_dp_global --dp-noise $n --dp-clip 10.0 --lr 0.01 --batch 64 --seed $s
 
         if ($LASTEXITCODE -ne 0) {
             throw "Privacy-utility experiment failed"
@@ -293,6 +291,33 @@ The final evaluation contains 30 method-level MIA observations across six learni
 
 ## 10. Final Reporting Pipeline
 
+### Regenerate tables and figures from archived summaries
+
+The reporting scripts can regenerate the final tables and figures from these existing aggregate CSV files:
+
+- `Results/multiple_seed_summary.csv`
+- `Results/multiple_seed_raw.csv` (used to verify the maximum central DP epsilon)
+- `Results/noise_seed_summary.csv`
+- `Results/mia_multiple_seed_summary.csv`
+
+```powershell
+python prepare_final_tables.py
+python generate_final_graphs.py
+```
+
+Verify that all six methods have five membership inference evaluations:
+
+```powershell
+Import-Csv Results/Table3_Membership_Inference.csv | Format-Table
+(Import-Csv Results/Table3_Membership_Inference.csv).Count
+```
+
+The expected row count is six, with `n_runs = 5` for every method.
+
+### Rebuild summaries from archived experiment files
+
+If the corresponding experiment JSON files and private prediction files or MIA CSVs are available locally, regenerate the summaries before running the reporting scripts:
+
 ```powershell
 python analyse_seeds.py
 python analyse_noise_seeds.py
@@ -301,18 +326,9 @@ python prepare_final_tables.py
 python generate_final_graphs.py
 ```
 
-Verify the final membership inference table:
+The commands in Section 9 evaluate the archived predictions in `Results/`. To evaluate new experiments in `Results_new/`, use a separate working copy of the project and point the MIA and aggregation/reporting scripts to that directory, including their source-path filters. Do not mix archived and new runs. Update the README's numerical results only after the new analyses are complete.
 
-```powershell
-(Import-Csv Results\Table3_Membership_Inference.csv).Count
-```
-
-Expected result:
-
-```text
-6
-```
-
+Full training reproduction requires access to the dataset, the appropriate preprocessing configuration and matching historical source. Individual prediction NPZ files are necessary to rerun the membership inference attack itself, but not to regenerate figures from the saved aggregate CSVs.
 
 ## 11. Predictive Performance
 
@@ -353,7 +369,7 @@ Fed DP Local also includes the recorded training cost of preliminary client-spec
 | Fed DP Global | 76.8371–129.1510 |
 | Fed DP Local | 18.0656–37.2481 |
 
-The federated values represent ranges across regional clients.
+The federated endpoints are the means of the per-run minimum and maximum client estimates across five runs; the observed maximum is also recorded in the privacy accounting CSV.
 
 The non-DP methods have no finite differential privacy guarantee established.
 
@@ -544,33 +560,29 @@ However, secure randomness, private preprocessing, private validation, patient-l
 Therefore, a formal end-to-end differential privacy guarantee is not established.
 
 
-## 18. Responsible Data Release
+## 18. Responsible Data Release and Repository Management
 
-The following should not be included in a public repository unless explicitly permitted:
+The repository is intended to contain permitted source code, aggregate experimental results, figures, dependency specifications and documentation.
 
-- Raw healthcare datasets.
-- Processed individual-level cohort files.
-- Individual training and testing predictions.
-- Individual labels.
-- Prediction NPZ files.
-- Virtual environments.
-- Temporary files and Python caches.
+Keep the following files local unless their distribution is explicitly permitted:
 
-Publish permitted aggregate experimental tables, figures, source code and documentation.
+- Raw healthcare datasets and processed individual-level cohort records.
+- Individual predictions and labels, including prediction NPZ files.
+- Virtual environments, ZIP archives, Python caches and temporary files.
 
-A .gitignore file should be used to exclude restricted data and unnecessary generated files.
+Use `.gitignore` to prevent accidental inclusion of these files. Previously tracked files must also be explicitly removed from the Git index. Removing files from the current snapshot does not remove them from previously published history; coordinate with the repository owner if restricted files were previously shared.
 
+The implementation is for academic experimental evaluation, not clinical deployment. No formal end-to-end differential privacy guarantee is established.
 
 ## 19. Conclusion
 
-The adapted experimental reproduction demonstrates the predictive benefits of collaborative federated learning and investigates the trade-off between differential privacy accounting and predictive performance.
+This adapted reproduction evaluates six local, centralised, federated and differentially private learning methods on the eICU-CRD Demo dataset. Across five repetitions, Centralised Learning achieved the highest mean AUROC (0.7138), while FedAvg achieved comparable observed performance (0.7105), exceeding Local Learning (0.5678).
 
-The results indicate that increasing the noise multiplier reduces reported training-stage privacy estimates at the expense of predictive utility.
+Increasing the noise multiplier from 0.5 to 5 reduced the maximum reported training-stage epsilon from 51.0281 to 2.0207, while mean AUROC decreased from 0.7101 to 0.5491. Five-run membership inference evaluation found lower observed attack discrimination for DP approaches: Fed DP Global and Fed DP Local achieved mean attack AUROCs of 0.4911 and 0.4961, compared with 0.6797 for Local Learning.
 
-The five-run membership inference evaluation also shows lower observed attack discrimination for the DP approaches.
+The evaluated DP approaches incurred greater experimental execution costs, although unequal hyperparameter-search budgets limit algorithm-level comparisons. Expanded RDP order ranges and empty-batch handling were tested separately from the archived full experiments.
 
-These findings provide experimental evidence concerning privacy-utility trade-offs but do not establish a formal end-to-end differential privacy guarantee.
-
+Overall, the findings illustrate the predictive benefits of federated learning and the trade-offs between privacy, predictive utility and computational cost. The reported epsilon values remain experimental training-stage estimates, and formal end-to-end differential privacy has not been established.
 
 ## Reference
 
