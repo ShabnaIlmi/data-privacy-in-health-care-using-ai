@@ -1,0 +1,7 @@
+Downloaded from the UCI Machine Learning Repository, Heart Disease data set
+(https://archive.ics.uci.edu/ml/machine-learning-databases/heart-disease/), unchanged:
+processed.cleveland.data, processed.hungarian.data, processed.switzerland.data,
+processed.va.data and heart-disease.names (variable descriptions).
+Creators: Cleveland Clinic Foundation (R. Detrano), Hungarian Institute of Cardiology
+(A. Janosi), University Hospitals Zurich and Basel (W. Steinbrunn, M. Pfisterer),
+VA Medical Center Long Beach (R. Detrano).

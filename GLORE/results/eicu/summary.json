@@ -1,0 +1,86 @@
+{
+  "features": [
+    "age_q2",
+    "age_q3",
+    "age_q4",
+    "male",
+    "admit_ED",
+    "admit_floor",
+    "admit_OR",
+    "unit_medsurg",
+    "bun_high",
+    "creatinine_high",
+    "wbc_high",
+    "lactate_high",
+    "glucose_high",
+    "bicarbonate_low",
+    "sodium_low",
+    "hgb_low",
+    "platelets_low"
+  ],
+  "n_features": 17,
+  "paper_mode": {
+    "n": 1983,
+    "events": 149,
+    "iterations": 7,
+    "auc": 0.7687216850980364,
+    "hl_equal": 13.786957469919624,
+    "hl_equal_p": 0.08749009357603393,
+    "hl_quantile": 12.142640274451947,
+    "hl_quantile_p": 0.1449521979325969,
+    "max_absdiff_beta_central": 8.881784197001252e-16,
+    "max_absdiff_se_central": 1.1102230246251565e-16
+  },
+  "comparison_mode": {
+    "iterations": 7,
+    "train_in_sample": {
+      "auc": 0.7668959034237087,
+      "hl_equal": 8.560222988135184,
+      "hl_equal_p": 0.38074059969566787,
+      "hl_quantile": 8.367916455807684,
+      "hl_quantile_p": 0.39838054626661373
+    },
+    "n_sites": 5,
+    "mean_test_auroc": 0.6868885834987529,
+    "mean_test_auprc": 0.35931671912144425,
+    "epsilon": "no DP (exact, noise-free)",
+    "local_estimable": 1,
+    "improves_on_local": 0,
+    "significantly_better": 0,
+    "significantly_worse": 0,
+    "pooled_test": {
+      "site": "pooled",
+      "n_train": 1591,
+      "n_train_pos": 124,
+      "n_test": 197,
+      "n_test_pos": 17,
+      "glore_auroc": 0.6901960784313725,
+      "glore_auroc_lo": 0.53328422268819,
+      "glore_auroc_hi": 0.8471079341745551,
+      "glore_auprc": 0.22926689471614625,
+      "glore_accuracy": 0.9086294416243654,
+      "glore_f1": 0.0,
+      "glore_brier": 0.07435317909435582,
+      "glore_hl": 9.012593292716112,
+      "glore_hl_p": 0.34123471411789336
+    },
+    "comms": {
+      "rounds": 14,
+      "messages": 210,
+      "bytes": 270296
+    },
+    "fit_seconds": 0.003919600043445826
+  },
+  "membership_inference": {
+    "n_members": 197,
+    "n_nonmembers": 197,
+    "attack_auc": 0.5498080342188667,
+    "attack_advantage": 0.1472081218274112
+  },
+  "leakage_demo_all_recovered": true,
+  "partition_fit_seconds": {
+    "1 site (pooled)": 0.002452799992170185,
+    "random 2 sites": 0.0026930999592877924,
+    "5 real sites": 0.0029646000475622714
+  }
+}

@@ -1,0 +1,4 @@
+Edinburgh myocardial infarction data (Kennedy RL, Burton AM, Fraser HS et al. Eur Heart J
+1996;17:1181-91), the 9-feature version used in the GLORE paper (Wu et al., JAMIA 2012).
+Copied unchanged from the file provided by the project owner (edin.txt, md5 a0ff5dcdd5ecaefd25e8a8d759c130ad).
+Columns: 9 binary features (header 'x') + y (1 = myocardial infarction); column meaning in config.yaml.

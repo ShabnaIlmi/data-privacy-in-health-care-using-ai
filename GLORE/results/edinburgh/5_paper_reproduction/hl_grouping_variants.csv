@@ -1,0 +1,13 @@
+grouping,groups,hl,df,p,absdiff_vs_paper_8_036
+"equal-size deciles, ties in row order (default 'equal')",10,8.656301027274358,8,0.3721140713088797,0.6203010272743583
+"decile = ceiling(10 * rank / n), ties in row order",10,8.006422139750919,8,0.43284303581023253,0.0295778602490806
+"decile = floor(10 * (rank - 1) / n), ties in row order",10,8.443025996073223,8,0.39143217624559584,0.407025996073223
+"equal-size deciles, sorted descending",10,8.85760508922787,8,0.35445037236729127,0.8216050892278712
+"equal-size deciles, ties in reverse row order",10,8.443025996073223,8,0.39143217624559584,0.407025996073223
+"decile = ceiling(10 * average rank / n), ties together",9,7.7607779379576085,7,0.35416028685894674,0.2752220620423911
+"quantile cut-points, R type 7, right-closed, ties together (default 'quantile')",8,7.472955812231083,6,0.2793115053661271,0.5630441877689165
+"quantile cut-points, R type 7, left-closed, ties together",8,7.912697761670871,6,0.24456933969319064,0.12330223832912868
+"quantile cut-points, R type 6, right-closed, ties together",8,7.472955812231083,6,0.2793115053661271,0.5630441877689165
+"quantile cut-points, R type 6, left-closed, ties together",8,7.956753964943347,6,0.24128877842576857,0.07924603505665218
+"quantile cut-points, R type 1, right-closed, ties together",8,7.472955812231083,6,0.2793115053661271,0.5630441877689165
+"quantile cut-points, R type 1, left-closed, ties together",8,7.912697761670871,6,0.24456933969319064,0.12330223832912868

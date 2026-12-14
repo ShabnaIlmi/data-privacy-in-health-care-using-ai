@@ -1,0 +1,96 @@
+{
+  "features": [
+    "pain_left_arm",
+    "pain_right_arm",
+    "nausea",
+    "hypoperfusion",
+    "st_elevation",
+    "new_q_waves",
+    "st_depression",
+    "t_wave_inversion",
+    "sweating"
+  ],
+  "n_features": 9,
+  "paper_mode": {
+    "n": 1253,
+    "events": 274,
+    "iterations": 8,
+    "auc": 0.9654048895416893,
+    "hl_equal": 8.656301027274358,
+    "hl_equal_p": 0.3721140713088797,
+    "hl_quantile": 7.472955812231083,
+    "hl_quantile_p": 0.2793115053661271,
+    "max_absdiff_beta_central": 2.6645352591003757e-15,
+    "max_absdiff_se_central": 6.106226635438361e-16
+  },
+  "comparison_mode": {
+    "iterations": 8,
+    "train_in_sample": {
+      "auc": 0.966089051433879,
+      "hl_equal": 8.66489130690391,
+      "hl_equal_p": 0.3713489067449586,
+      "hl_quantile": 8.697222500925507,
+      "hl_quantile_p": 0.19133567802562929
+    },
+    "n_sites": 2,
+    "mean_test_auroc": 0.8668985109717868,
+    "mean_test_auprc": 0.7405966794402026,
+    "epsilon": "no DP (exact, noise-free)",
+    "local_estimable": 2,
+    "improves_on_local": 2,
+    "significantly_better": 0,
+    "significantly_worse": 0,
+    "pooled_test": {
+      "site": "pooled",
+      "n_train": 1003,
+      "n_train_pos": 220,
+      "n_test": 124,
+      "n_test_pos": 26,
+      "glore_auroc": 0.9330847723704867,
+      "glore_auroc_lo": 0.8650133436138848,
+      "glore_auroc_hi": 1.0,
+      "glore_auprc": 0.8693114940130126,
+      "glore_accuracy": 0.9274193548387096,
+      "glore_f1": 0.8235294117647058,
+      "glore_brier": 0.07328984011849891,
+      "glore_hl": 16.462194008880793,
+      "glore_hl_p": 0.03622269437175749
+    },
+    "comms": {
+      "rounds": 15,
+      "messages": 78,
+      "bytes": 66080
+    },
+    "fit_seconds": 0.0019564999965950847
+  },
+  "membership_inference": {
+    "n_members": 124,
+    "n_nonmembers": 124,
+    "attack_auc": 0.5266649323621228,
+    "attack_advantage": 0.09677419354838712
+  },
+  "leakage_demo_all_recovered": true,
+  "partition_fit_seconds": {
+    "1 site (pooled)": 0.001989100011996925,
+    "random 2 sites": 0.0019320999854244292,
+    "2 real sites": 0.0018678000196814537
+  },
+  "paper_reproduction": {
+    "all_coefficients_and_se_match_4dp": true,
+    "max_absdiff_coef_vs_paper": 4.971392333519287e-05,
+    "max_absdiff_se_vs_paper": 4.98762535501851e-05,
+    "hl_grouping_reproducing_8_036": "none",
+    "hl_range_over_tie_conventions": [
+      7.472955812231083,
+      8.85760508922787
+    ],
+    "hl_p_range_over_tie_conventions": [
+      0.24128877842576857,
+      0.43284303581023253
+    ],
+    "hl_closest_convention": "decile = ceiling(10 * rank / n), ties in row order",
+    "auc_ours": 0.9654048895416893,
+    "iterations_ours": 8,
+    "iterations_paper_count": 7
+  }
+}

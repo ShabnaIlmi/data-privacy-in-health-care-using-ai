@@ -1,0 +1,10 @@
+feature,A,B
+pain_left_arm,0.558,0.372
+pain_right_arm,0.214,0.123
+nausea,0.144,0.062
+hypoperfusion,0.069,0.011
+st_elevation,0.246,0.008
+new_q_waves,0.064,0.011
+st_depression,0.305,0.093
+t_wave_inversion,0.239,0.131
+sweating,0.571,0.249

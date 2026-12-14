@@ -1,0 +1,13 @@
+site,split,n,events,event_rate
+Cleveland,train,242,111,0.459
+Cleveland,val,30,14,0.467
+Cleveland,test,31,14,0.452
+Hungary,val,30,11,0.367
+Hungary,train,235,85,0.362
+Hungary,test,29,10,0.345
+Switzerland,test,12,11,0.917
+Switzerland,train,98,92,0.939
+Switzerland,val,13,12,0.923
+VA_LongBeach,train,160,119,0.744
+VA_LongBeach,test,20,15,0.75
+VA_LongBeach,val,20,15,0.75

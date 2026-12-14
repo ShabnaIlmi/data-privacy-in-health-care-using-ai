@@ -1,0 +1,9 @@
+numpy==2.4.1
+scipy==1.15.2
+pandas==2.2.3
+statsmodels==0.15.0
+scikit-learn==1.8.0
+matplotlib==3.10.1
+PyYAML==6.0.2
+# tests
+pytest==9.2.0

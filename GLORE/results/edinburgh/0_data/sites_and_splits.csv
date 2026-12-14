@@ -1,0 +1,7 @@
+site,split,n,events,event_rate
+A,train,502,182,0.363
+A,val,63,23,0.365
+A,test,62,22,0.355
+B,val,63,5,0.079
+B,train,501,38,0.076
+B,test,62,4,0.065

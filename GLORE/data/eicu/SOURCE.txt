@@ -1,0 +1,4 @@
+Copied unchanged from the group's shared eICU-CRD Demo preprocessing
+(git commit a6fddf70b2d136f9ee50e6543f81461dada3b976, folder data_demo/).
+Produced by preprocess_eicu.py on the eICU-CRD Demo (region clients,
+--min-train-admissions 50, seed 0).

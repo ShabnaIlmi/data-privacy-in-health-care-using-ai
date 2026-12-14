@@ -1,0 +1,11 @@
+item,true_value,recovered_from_gradient,exact
+y,0.0,0.0,True
+age,0.9920313721277041,0.9920313721277041,True
+sex,1.0,1.0,True
+cp_typical,1.0,1.0,True
+cp_atypical,0.0,-0.0,True
+cp_nonanginal,0.0,-0.0,True
+trestbps,0.6381586276962744,0.6381586276962744,True
+thalach,0.48747125641897865,0.48747125641897865,True
+oldpeak,1.2981533053200558,1.2981533053200558,True
+exang,0.0,-0.0,True

@@ -1,0 +1,14 @@
+variable,used_in_model,Cleveland,Hungary,Switzerland,VA_LongBeach
+age,True,0.0,0.0,0.0,0.0
+sex,True,0.0,0.0,0.0,0.0
+cp,True,0.0,0.0,0.0,0.0
+trestbps,True,0.0,0.3,1.6,28.5
+chol,False,0.0,7.8,100.0,28.0
+fbs,False,0.0,2.7,61.0,3.5
+restecg,False,0.0,0.3,0.8,0.0
+thalach,True,0.0,0.3,0.8,26.5
+exang,True,0.0,0.3,0.8,26.5
+oldpeak,True,0.0,0.0,4.9,28.0
+slope,False,0.0,64.6,13.8,51.0
+ca,False,1.3,99.0,95.9,99.0
+thal,False,0.7,90.5,42.3,83.0
