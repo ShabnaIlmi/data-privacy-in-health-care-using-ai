@@ -47,9 +47,7 @@ import torch.nn as nn
 from scipy.stats import norm
 from sklearn.metrics import average_precision_score, roc_auc_score
 from torch.utils.data import DataLoader, Dataset
-
-warnings.filterwarnings("ignore", module="opacus")
-warnings.filterwarnings("ignore", message=".*Secure RNG.*")
+from opacus.accountants import RDPAccountant
 
 DELTA = 1e-5
 DP_VALUES = [0.1, 1.0, 10.0]          # paper: sigma/S and S searched over {0.1, 1, 10}
@@ -210,19 +208,63 @@ def train_epoch_dp(model, opt, loader):
         opt.step()
 
 
+
 def make_private(d, hp, X, y, nm, clip, seed):
     from opacus import PrivacyEngine
+
+    # Reproducible model initialisation
     set_seed(seed)
     model = Net(d, hp["hidden"]).to(DEVICE)
-    loader = DataLoader(CSRDataset(X, y), batch_size=hp["batch"], shuffle=True,
-                        generator=torch.Generator().manual_seed(seed))
-    # ASSUMPTION: Adam inside DP-SGD (paper uses Adam elsewhere; DP optimiser not named).
-    opt = torch.optim.Adam(model.parameters(), lr=hp["lr"])
-    pe = PrivacyEngine(accountant="rdp")
-    model, opt, loader = pe.make_private(module=model, optimizer=opt, data_loader=loader,
-                                         noise_multiplier=nm, max_grad_norm=clip)
+
+    # Independent sampling randomness
+    sampling_generator = torch.Generator(device="cpu")
+    sampling_generator.seed()
+
+    # Independent DP noise randomness
+    noise_generator = torch.Generator(device=DEVICE)
+    noise_generator.seed()
+
+    loader = DataLoader(
+        CSRDataset(X, y),
+        batch_size=hp["batch"],
+        shuffle=True,
+        generator=sampling_generator
+    )
+
+    opt = torch.optim.Adam(
+        model.parameters(),
+        lr=hp["lr"]
+    )
+
+    pe = PrivacyEngine(
+        accountant="rdp",
+        secure_mode=False
+    )
+
+    model, opt, loader = pe.make_private(
+        module=model,
+        optimizer=opt,
+        data_loader=loader,
+        noise_multiplier=nm,
+        max_grad_norm=clip,
+        poisson_sampling=True,
+        noise_generator=noise_generator
+    )
+
     return pe, model, opt, loader
 
+def compose_privacy_histories(histories, delta=DELTA):
+    accountant = RDPAccountant()
+
+    for history in histories:
+        for noise_multiplier, sample_rate, steps in history:
+            for _ in range(steps):
+                accountant.step(
+                    noise_multiplier=noise_multiplier,
+                    sample_rate=sample_rate
+                )
+
+    return float(accountant.get_epsilon(delta=delta))
 
 def grid(lrs, bss, hiddens):
     return [dict(lr=a, batch=b, hidden=c) for a, b, c in itertools.product(lrs, bss, hiddens)]
@@ -360,6 +402,7 @@ def run_central_dp(hosps, d, A, out_prefix):
     Xtr, ytr = pooled(hosps, "train")
     Xva, yva = pooled(hosps, "val")
     curves, best = [], None
+    central_histories = []
     configs = [(nm, S, hp) for nm in A.dp_noise for S in A.dp_clip
                for hp in grid(A.lr, A.batch, A.hidden)]
     fig1 = (1.0, 10.0)   # the setting shown in the paper's Figure 1
@@ -380,14 +423,45 @@ def run_central_dp(hosps, d, A, out_prefix):
         log(f"central_dp sigma/S={nm} S={S} {hp}: best val AUROC {cb[0]:.3f} "
             f"(epoch {cb[1]}, eps {cb[2]:.2f})")
         if best is None or better(cb[0], best[0][0]):
-            best = (cb, dict(noise_multiplier=nm, clip=S, **hp))
+            best = (
+                cb,
+                dict(noise_multiplier=nm, clip=S, **hp)
+            )
+
+        central_histories.append(
+            list(pe.accountant.history)
+        )
+
     cdf = pd.DataFrame(curves)
     cdf.to_csv(out_prefix + "_central_dp_curves.csv", index=False)
     plot_fig1(cdf, out_prefix + "_fig1.png")
     cb, cfg = best
-    return {h.id: dict(val_auc=cb[4][h.id], pooled_val_auc=cb[0], epoch=cb[1],
-                       epsilon=cb[2], hp=cfg, test_pred=cb[3][h.id],
-                       train_pred=cb[5][h.id]) for h in hosps}
+    composed_epsilon = compose_privacy_histories(
+    central_histories
+    )
+
+    log(
+        f"Central DP selected epoch epsilon={cb[2]:.4f}, "
+        f"Composed training epsilon={composed_epsilon:.4f}"
+    )
+    assert len(central_histories) == len(configs)
+
+    log(
+        f"Accounted configurations: "
+        f"{len(central_histories)}/{len(configs)}"
+    )
+    return {
+    h.id: dict(
+        val_auc=cb[4][h.id],
+        pooled_val_auc=cb[0],
+        epoch=cb[1],
+        epsilon=composed_epsilon,
+        eps_selected=cb[2],
+        hp=cfg,
+        test_pred=cb[3][h.id],
+        train_pred=cb[5][h.id]
+    )
+    for h in hosps}
 
 
 def plot_fig1(cdf, path):
@@ -414,41 +488,189 @@ def plot_fig1(cdf, path):
 
 
 def run_fed_dp_global(hosps, d, A):
+
     best = None
+
+    all_histories = {
+        h.id: [] for h in hosps
+    }
+
     for nm in A.dp_noise:
+
         for S in A.dp_clip:
+
             for hp in grid(A.lr, A.batch, A.hidden):
-                clients = [Client(h, d, hp, A.seed, dp=(nm, S)) for h in hosps]
-                res = federated(hosps, clients, d, hp["hidden"], A.dp_rounds, A.weighted, A.seed)
+
+                clients = [
+                    Client(
+                        h, d, hp, A.seed,
+                        dp=(nm, S)
+                    )
+                    for h in hosps
+                ]
+
+                res = federated(
+                    hosps,
+                    clients,
+                    d,
+                    hp["hidden"],
+                    A.dp_rounds,
+                    A.weighted,
+                    A.seed
+                )
+
+                # Record all configuration trials
+                for h, client in zip(hosps, clients):
+
+                    all_histories[h.id].append(
+                        list(client.pe.accountant.history)
+                    )
+
                 mv = mean_val(res)
-                log(f"fed_dp_global sigma/S={nm} S={S} {hp}: mean local val AUROC {mv:.3f}")
+
+                log(
+                    f"fed_dp_global sigma/S={nm} "
+                    f"S={S} {hp}: "
+                    f"mean local val AUROC {mv:.3f}"
+                )
+
                 if best is None or better(mv, best[0]):
-                    best = (mv, dict(noise_multiplier=nm, clip=S, **hp), res)
-    for r in best[2].values():
+
+                    best = (
+                        mv,
+                        dict(
+                            noise_multiplier=nm,
+                            clip=S,
+                            **hp
+                        ),
+                        res
+                    )
+
+    for hid, r in best[2].items():
+
         r["hp"] = best[1]
+
+        r["eps_selected"] = r["eps_total"]
+
+        r["eps_total"] = compose_privacy_histories(
+            all_histories[hid]
+        )
+
+        log(
+            f"Client {hid}: "
+            f"Selected epsilon={r['eps_selected']:.4f}, "
+            f"Composed training epsilon={r['eps_total']:.4f}"
+        )
+
     return best[2]
 
-
 def run_fed_dp_local(hosps, d, A):
-    hp = dict(lr=A.lr[0], batch=A.batch[0], hidden=A.hidden[0])  # ASSUMPTION: not stated
+
+    hp = dict(
+        lr=A.lr[0],
+        batch=A.batch[0],
+        hidden=A.hidden[0]
+    )
+
     chosen = {}
+
+    # Store preliminary training privacy histories
+    selection_histories = {
+        h.id: [] for h in hosps
+    }
+
     for h in hosps:
+
         best = None
+
         for S in A.dp_clip_local:
-            pe, m, opt, loader = make_private(d, hp, h.Xtrain, h.ytrain, 1.0, S, A.seed + h.id)
+
+            pe, m, opt, loader = make_private(
+                d, hp,
+                h.Xtrain, h.ytrain,
+                1.0, S,
+                A.seed + h.id
+            )
+
             for _ in range(A.dp_local_epochs):
                 train_epoch_dp(m, opt, loader)
-            a = auroc(h.yval, predict(m, h.Xval))     # local AUROC after 10 epochs
+
+            # NEW: Record privacy cost of every candidate
+            selection_histories[h.id].append(
+                list(pe.accountant.history)
+            )
+
+            a = auroc(
+                h.yval,
+                predict(m, h.Xval)
+            )
+
             if best is None or better(a, best[0]):
                 best = (a, S)
-        chosen[h.id] = best[1]
-        log(f"fed_dp_local hospital {h.id}: chose S={best[1]} (local val AUROC {best[0]:.3f})")
-    clients = [Client(h, d, hp, A.seed, dp=(1.0, chosen[h.id])) for h in hosps]
-    res = federated(hosps, clients, d, hp["hidden"], A.dp_rounds, A.weighted, A.seed)
-    for hid, r in res.items():
-        r["hp"] = dict(noise_multiplier=1.0, clip=chosen[hid], **hp)
-    return res
 
+        chosen[h.id] = best[1]
+
+        log(
+            f"fed_dp_local hospital {h.id}: "
+            f"chose S={best[1]} "
+            f"(local val AUROC {best[0]:.3f})"
+        )
+
+    # Final federated training
+    clients = [
+        Client(
+            h, d, hp, A.seed,
+            dp=(1.0, chosen[h.id])
+        )
+        for h in hosps
+    ]
+
+    res = federated(
+        hosps, clients, d,
+        hp["hidden"],
+        A.dp_rounds,
+        A.weighted,
+        A.seed
+    )
+
+    # NEW: Compose preliminary and final training costs
+    for h, client in zip(hosps, clients):
+
+        hid = h.id
+        r = res[hid]
+
+        final_history = list(
+            client.pe.accountant.history
+        )
+
+        selection_epsilon = compose_privacy_histories(
+            selection_histories[hid]
+        )
+
+        total_epsilon = compose_privacy_histories(
+            selection_histories[hid] + [final_history]
+        )
+
+        r["eps_selection"] = selection_epsilon
+
+        r["eps_training"] = r["eps_total"]
+
+        r["eps_total"] = total_epsilon
+
+        r["hp"] = dict(
+            noise_multiplier=1.0,
+            clip=chosen[hid],
+            **hp
+        )
+
+        log(
+            f"Hospital {hid}: "
+            f"Selection epsilon={selection_epsilon:.4f}, "
+            f"Training epsilon={r['eps_training']:.4f}, "
+            f"Composed epsilon={total_epsilon:.4f}"
+        )
+
+    return res
 
 # ----------------------------------------------------------------------------- reporting
 def table1(hosps, R):

@@ -1,0 +1,13 @@
+{
+    "python-envs.defaultEnvManager": "ms-python.python:system"
+}
+
+{
+    "python.defaultInterpreterPath": "C:/Users/LENOVO/Downloads/Research Trends/group_repo/data-privacy-in-health-care-using-ai/Pfohl/.venv_new/Scripts/python.exe",
+
+    "python.analysis.extraPaths": [
+        "C:/Users/LENOVO/Downloads/Research Trends/group_repo/data-privacy-in-health-care-using-ai/Pfohl/.venv_new/Lib/site-packages"
+    ],
+
+    "python.terminal.activateEnvironment": true
+}
