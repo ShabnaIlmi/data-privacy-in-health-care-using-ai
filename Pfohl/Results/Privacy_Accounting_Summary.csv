@@ -1,0 +1,7 @@
+method,epsilon_mean,eps_min_mean,eps_max_mean,eps_max_observed,delta
+local,N/A,N/A,N/A,N/A,N/A
+central,N/A,N/A,N/A,N/A,N/A
+fedavg,N/A,N/A,N/A,N/A,N/A
+central_dp,9.8222,N/A,N/A,N/A,0.0000
+fed_dp_global,N/A,10.4263,17.0518,19.0536,0.0000
+fed_dp_local,N/A,18.0656,37.2481,37.2481,0.0000

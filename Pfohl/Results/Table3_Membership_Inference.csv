@@ -1,0 +1,7 @@
+method,n_members,n_nonmembers,attack_auc,attack_advantage,evaluation
+central,197,197,0.5826,0.1624,Single seed
+central_dp,197,197,0.5210,0.1117,Single seed
+fed_dp_global,197,197,0.5083,0.0914,Single seed
+fedavg,197,197,0.5537,0.1269,Single seed
+local,197,197,0.6695,0.2437,Single seed
+fed_dp_local,197,197,0.5027,0.1117,Single seed

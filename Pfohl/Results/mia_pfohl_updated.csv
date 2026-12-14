@@ -1,0 +1,8 @@
+file,method,n_members,n_nonmembers,attack_auc,attack_advantage
+Results\final_los\prolonged_los_lr_test_predictions.npz,central,197,197,0.5826483547630704,0.16243654822335024
+Results\final_los\prolonged_los_lr_test_predictions.npz,central_dp,197,197,0.5210389342678245,0.1116751269035533
+Results\final_los\prolonged_los_lr_test_predictions.npz,fed_dp_global,197,197,0.5082841608905151,0.09137055837563451
+Results\final_los\prolonged_los_lr_test_predictions.npz,fed_dp_local,197,197,0.45345151897755676,0.02030456852791878
+Results\final_los\prolonged_los_lr_test_predictions.npz,fedavg,197,197,0.5537375351078357,0.12690355329949238
+Results\final_los\prolonged_los_lr_test_predictions.npz,local,197,197,0.6694581153856065,0.2436548223350254
+Results\final_los_local_accounted_v2\prolonged_los_lr_test_predictions.npz,fed_dp_local,197,197,0.5026669071607102,0.1116751269035533
