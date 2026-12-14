@@ -25,7 +25,7 @@ for seed in range(5):
     )
 
     local_path = (
-        Path("Results/seeds_local")
+        Path("Results/corrected_local_seeds")
         / f"seed_{seed}"
         / "prolonged_los_lr_summary.json"
     )
@@ -42,6 +42,17 @@ for seed in range(5):
     with open(local_path) as f:
         local = json.load(f)
 
+    corrected_path = (
+    Path("Results/corrected_dp_seeds")
+    / f"seed_{seed}"
+    / "prolonged_los_lr_summary.json"
+)
+
+    with open(corrected_path) as f:
+        corrected = json.load(f)
+
+    main["central_dp"] = corrected["central_dp"]
+    main["fed_dp_global"] = corrected["fed_dp_global"]
     main["fed_dp_local"] = local["fed_dp_local"]
 
     for method in METHODS:

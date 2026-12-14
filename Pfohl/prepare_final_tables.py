@@ -4,12 +4,43 @@ import pandas as pd
 
 out = Path("Results")
 
+method_order = [
+    "local",
+    "central",
+    "fedavg",
+    "central_dp",
+    "fed_dp_global",
+    "fed_dp_local"
+]
+
+
+def order_methods(df):
+    df = df.copy()
+
+    assert len(df) == 6, "Expected exactly six methods"
+    assert set(df["method"]) == set(method_order)
+
+    df["method"] = pd.Categorical(
+        df["method"],
+        categories=method_order,
+        ordered=True
+    )
+
+    return df.sort_values("method").reset_index(drop=True)
+
+
 # ==========================================
 # TABLE 1: MULTIPLE-SEED PREDICTIVE PERFORMANCE
 # ==========================================
 
 main = pd.read_csv(
     out / "multiple_seed_summary.csv"
+)
+
+main = order_methods(main)
+
+assert main["n_runs"].eq(5).all(), (
+    "Expected five runs for each learning method"
 )
 
 table1 = main[[
@@ -27,72 +58,60 @@ table1.to_csv(
     float_format="%.4f"
 )
 
+
 # ==========================================
 # TABLE 2: PRIVACY-UTILITY TRADE-OFF
 # ==========================================
 
-noise_path = out / "noise_seed_summary.csv"
+noise = pd.read_csv(
+    out / "noise_seed_summary.csv"
+)
 
-if noise_path.exists():
+assert len(noise) == 4
 
-    table2 = pd.read_csv(noise_path)
+assert set(noise["noise_multiplier"]) == {
+    0.5, 1.0, 2.0, 5.0
+}
 
-    table2.to_csv(
-        out / "Table2_Privacy_Utility.csv",
-        index=False,
-        float_format="%.4f"
-    )
+assert noise["n_runs"].eq(5).all(), (
+    "Expected five runs per noise setting"
+)
 
-else:
+table2 = noise.sort_values(
+    "noise_multiplier"
+).copy()
 
-    raw = pd.read_csv("all_results_summary.csv")
+table2.to_csv(
+    out / "Table2_Privacy_Utility.csv",
+    index=False,
+    float_format="%.4f"
+)
 
-    table2 = raw[
-        raw["folder"].str.startswith("final_eps_")
-    ].copy()
-
-    table2 = table2[[
-        "hp_noise_multiplier",
-        "eps_min",
-        "eps_max",
-        "mean_test_auroc",
-        "mean_test_auprc"
-    ]].sort_values("hp_noise_multiplier")
-
-    table2.to_csv(
-        out / "Table2_Privacy_Utility.csv",
-        index=False,
-        float_format="%.4f"
-    )
 
 # ==========================================
-# TABLE 3: MEMBERSHIP INFERENCE
+# TABLE 3: FIVE-SEED MEMBERSHIP INFERENCE
 # ==========================================
 
 mia = pd.read_csv(
-    out / "mia_pfohl_updated.csv"
+    out / "mia_multiple_seed_summary.csv"
 )
 
-old_local_dp = (
-    mia["method"].eq("fed_dp_local")
-    &
-    ~mia["file"].str.contains(
-        "final_los_local_accounted_v2",
-        regex=False
-    )
-)
+mia = order_methods(mia)
 
-mia = mia[~old_local_dp].copy()
+assert mia["n_runs"].eq(5).all(), (
+    "Expected five MIA runs per method"
+)
 
 table3 = mia[[
     "method",
-    "n_members",
-    "n_nonmembers",
-    "attack_auc",
-    "attack_advantage"
+    "n_runs",
+    "attack_auc_mean",
+    "attack_auc_std",
+    "advantage_mean",
+    "advantage_std"
 ]].copy()
 
-table3["evaluation"] = "Single seed"
+table3["evaluation"] = "Five runs"
 
 table3.to_csv(
     out / "Table3_Membership_Inference.csv",
@@ -100,12 +119,17 @@ table3.to_csv(
     float_format="%.4f"
 )
 
+print("\nVerified five-seed MIA results:")
+print(table3.to_string(index=False))
+
+
 # ==========================================
 # TABLE 4: COMPUTATIONAL COST
 # ==========================================
 
 table4 = main[[
     "method",
+    "n_runs",
     "time_mean",
     "time_std"
 ]].copy()
@@ -126,25 +150,78 @@ table4.to_csv(
     float_format="%.4f"
 )
 
+
 # ==========================================
 # ADDITIONAL PRIVACY ACCOUNTING TABLE
 # ==========================================
 
 privacy = main[[
     "method",
+    "n_runs",
     "epsilon_mean",
     "eps_min_mean",
     "eps_max_mean",
     "eps_max_observed"
 ]].copy()
 
+# Record the highest observed central DP epsilon
+# directly from the five-run raw summary.
+
+raw_path = out / "multiple_seed_raw.csv"
+
+if raw_path.exists():
+
+    raw = pd.read_csv(raw_path)
+
+    if "epsilon" in raw.columns:
+
+        central_eps = raw.loc[
+            raw["method"].eq("central_dp"),
+            "epsilon"
+        ].dropna()
+
+        if len(central_eps) == 5:
+
+            privacy.loc[
+                privacy["method"].eq("central_dp"),
+                "eps_max_observed"
+            ] = central_eps.max()
+
+# Preserve scientific notation for delta
+
 privacy["delta"] = "1e-5"
 
-non_dp = privacy["method"].isin(
-    ["local", "central", "fedavg"]
+non_dp = privacy["method"].isin([
+    "local",
+    "central",
+    "fedavg"
+])
+
+privacy.loc[non_dp, "delta"] = "N/A"
+
+privacy["accounting_scope"] = (
+    "Experimental training-stage estimate"
 )
 
-privacy.loc[non_dp, "delta"] = float("nan")
+privacy.loc[
+    privacy["method"].eq("central_dp"),
+    "accounting_scope"
+] = "Composed central DP candidate training trials"
+
+privacy.loc[
+    privacy["method"].eq("fed_dp_global"),
+    "accounting_scope"
+] = "Per-client composed DP candidate training trials"
+
+privacy.loc[
+    privacy["method"].eq("fed_dp_local"),
+    "accounting_scope"
+] = "Per-client clipping trials and federated training"
+
+privacy.loc[
+    non_dp,
+    "accounting_scope"
+] = "No finite DP guarantee established"
 
 privacy.to_csv(
     out / "Privacy_Accounting_Summary.csv",
@@ -153,9 +230,27 @@ privacy.to_csv(
     na_rep="N/A"
 )
 
+
+# ==========================================
+# FINAL VERIFICATION
+# ==========================================
+
+assert len(table1) == 6
+assert len(table2) == 4
+assert len(table3) == 6
+assert len(table4) == 6
+assert len(privacy) == 6
+
 print("\nAll final tables generated successfully.")
 
 for path in sorted(out.glob("Table*.csv")):
     print(path)
 
 print(out / "Privacy_Accounting_Summary.csv")
+
+print("\nVerification:")
+print("Predictive performance: 6 methods, 5 runs each")
+print("Privacy-utility: 4 settings, 5 runs each")
+print("Membership inference: 6 methods, 5 runs each")
+print("Computational cost: 6 methods")
+print("Privacy accounting: delta = 1e-5")

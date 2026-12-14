@@ -5,7 +5,7 @@ import pandas as pd
 
 rows = []
 
-root = Path("Results/seeds_noise")
+root = Path("Results/corrected_noise_seeds")
 
 for path in root.glob("noise_*/seed_*/*_summary.json"):
 

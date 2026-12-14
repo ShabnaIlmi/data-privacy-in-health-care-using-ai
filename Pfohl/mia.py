@@ -33,7 +33,6 @@ import numpy as np
 import pandas as pd
 from sklearn.metrics import roc_auc_score, roc_curve
 
-
 def bce(y, p):
     p = np.clip(np.asarray(p, float), 1e-7, 1 - 1e-7)
     y = np.asarray(y, float)
@@ -90,4 +89,4 @@ if __name__ == "__main__":
     df = pd.DataFrame(rows)
     df.to_csv(a.out, index=False)
     print(df.to_string(index=False))
-    print(f"\nsaved {a.out}  (attack_auc 0.5 / advantage 0 = no measurable leakage)")
+    print(f"\nsaved {a.out}  (Attack AUROC near 0.5 indicates near-random discrimination for the evaluated attack, not proof of zero privacy leakage.")

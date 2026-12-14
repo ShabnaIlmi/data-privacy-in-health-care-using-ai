@@ -50,7 +50,15 @@ from torch.utils.data import DataLoader, Dataset
 from opacus.accountants import RDPAccountant
 
 DELTA = 1e-5
-DP_VALUES = [0.1, 1.0, 10.0]          # paper: sigma/S and S searched over {0.1, 1, 10}
+
+RDP_ORDERS = sorted(set(
+    [1 + x / 10 for x in range(1, 100)]
+    + list(range(11, 256))
+    + [256, 512, 1024]
+))
+
+DP_VALUES = [0.1, 1.0, 10.0]
+
 DEVICE = torch.device("cuda" if torch.cuda.is_available() else "cpu")
 
 
@@ -200,13 +208,33 @@ def train_epoch(model, opt, X, y, bs, rng):
 
 
 def train_epoch_dp(model, opt, loader):
+
+    empty_batches = 0
+
     for xb, yb in loader:
-        if len(yb) == 0:      # possible with Poisson sampling
-            continue
+
         opt.zero_grad()
-        LOSS(model(xb.to(DEVICE)), yb.to(DEVICE)).backward()
+
+        xb = xb.to(DEVICE)
+        yb = yb.to(DEVICE)
+
+        predictions = model(xb)
+
+        if yb.numel() == 0:
+
+            loss = predictions.sum()
+            empty_batches += 1
+
+        else:
+
+            loss = LOSS(predictions, yb)
+
+        loss.backward()
         opt.step()
 
+    if empty_batches > 0:
+
+        log(f"Empty Poisson batches processed: {empty_batches}")
 
 
 def make_private(d, hp, X, y, nm, clip, seed):
@@ -214,6 +242,7 @@ def make_private(d, hp, X, y, nm, clip, seed):
 
     # Reproducible model initialisation
     set_seed(seed)
+
     model = Net(d, hp["hidden"]).to(DEVICE)
 
     # Independent sampling randomness
@@ -253,18 +282,29 @@ def make_private(d, hp, X, y, nm, clip, seed):
 
     return pe, model, opt, loader
 
+
+
 def compose_privacy_histories(histories, delta=DELTA):
+
     accountant = RDPAccountant()
 
     for history in histories:
+
         for noise_multiplier, sample_rate, steps in history:
+
             for _ in range(steps):
+
                 accountant.step(
                     noise_multiplier=noise_multiplier,
                     sample_rate=sample_rate
                 )
 
-    return float(accountant.get_epsilon(delta=delta))
+    return float(
+        accountant.get_epsilon(
+            delta=delta,
+            alphas=RDP_ORDERS
+        )
+    )
 
 def grid(lrs, bss, hiddens):
     return [dict(lr=a, batch=b, hidden=c) for a, b, c in itertools.product(lrs, bss, hiddens)]
@@ -349,9 +389,16 @@ class Client:
         return {k: v.detach().clone() for k, v in self._module().state_dict().items()}
 
     def epsilon(self):
-        return 0.0 if self.dp is None else float(self.pe.get_epsilon(DELTA))
 
+        if self.dp is None:
+            return 0.0
 
+        return float(
+            self.pe.accountant.get_epsilon(
+                delta=DELTA,
+                alphas=RDP_ORDERS
+            )
+        )
 def federated(hosps, clients, d, hidden, rounds, weighted, seed):
     """FedAvg: 1 local epoch per round, all hospitals every round."""
     set_seed(seed)
@@ -413,7 +460,14 @@ def run_central_dp(hosps, d, A, out_prefix):
         cb = None
         for e in range(1, A.dp_epochs + 1):
             train_epoch_dp(m, opt, loader)
-            a, eps = auroc(yva, predict(m, Xva)), float(pe.get_epsilon(DELTA))
+            a = auroc(yva, predict(m, Xva))
+
+            eps = float(
+                pe.accountant.get_epsilon(
+                    delta=DELTA,
+                    alphas=RDP_ORDERS
+                )
+            )
             curves.append(dict(noise_multiplier=nm, clip_norm=S, **hp, epoch=e,
                                val_auroc=a, epsilon=eps))
             if cb is None or better(a, cb[0]):
