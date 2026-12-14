@@ -1,0 +1,7 @@
+method,n_runs,auroc_mean,auroc_std,auprc_mean,auprc_std
+local,5,0.5678,0.0193,0.3844,0.0266
+central,5,0.7138,0.0116,0.5673,0.0171
+fedavg,5,0.7105,0.0131,0.5667,0.0113
+central_dp,5,0.6940,0.0221,0.5418,0.0259
+fed_dp_global,5,0.6628,0.0496,0.4876,0.0473
+fed_dp_local,5,0.6346,0.0579,0.4769,0.0648

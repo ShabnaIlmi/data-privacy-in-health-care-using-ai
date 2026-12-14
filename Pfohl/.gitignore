@@ -1,0 +1,32 @@
+# Virtual environments
+.venv/
+.venv-1/
+.venv_new/
+venv/
+
+# Python cache
+__pycache__/
+*.pyc
+*.pyo
+
+# Healthcare data
+data/
+data_demo/
+
+# Individual predictions and labels
+*.npz
+
+# Backup files
+*_backup.py
+pfohl_fl_dp_before_empty_fix.py
+
+# Temporary files
+*.tmp
+*.log
+
+# Operating system files
+.DS_Store
+Thumbs.db
+
+# ZIP archives
+Pfohl/*.zip

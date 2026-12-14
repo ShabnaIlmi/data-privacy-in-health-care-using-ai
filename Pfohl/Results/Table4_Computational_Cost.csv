@@ -1,0 +1,7 @@
+method,n_runs,runtime_mean_sec,runtime_std_sec,note
+local,5,11.0200,9.7258,Recorded experiment runtime; hyperparameter search budgets differ
+central,5,7.5000,7.4471,Recorded experiment runtime; hyperparameter search budgets differ
+fedavg,5,12.2800,10.1478,Recorded experiment runtime; hyperparameter search budgets differ
+central_dp,5,256.3400,93.9949,Recorded experiment runtime; hyperparameter search budgets differ
+fed_dp_global,5,255.0000,47.8450,Recorded experiment runtime; hyperparameter search budgets differ
+fed_dp_local,5,41.9600,21.2767,Recorded experiment runtime; hyperparameter search budgets differ
