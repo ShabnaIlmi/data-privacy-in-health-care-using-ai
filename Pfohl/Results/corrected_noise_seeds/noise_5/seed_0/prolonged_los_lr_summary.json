@@ -1,0 +1,18 @@
+{
+  "n_hospitals": 5,
+  "fed_dp_global": {
+    "mean_test_auroc": 0.49808735926382985,
+    "mean_test_auprc": 0.3762938593840527,
+    "hyperparameters": {
+      "noise_multiplier": 5.0,
+      "clip": 10.0,
+      "lr": 0.01,
+      "batch": 64,
+      "hidden": 0
+    },
+    "train_time_sec": 18.4,
+    "eps_min": 0.9455106391727758,
+    "eps_median": 1.110380418252995,
+    "eps_max": 2.0206553220265095
+  }
+}
