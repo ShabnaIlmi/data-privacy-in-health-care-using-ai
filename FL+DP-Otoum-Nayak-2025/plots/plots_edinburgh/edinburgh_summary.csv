@@ -1,0 +1,18 @@
+method,epsilon,auroc,accuracy,mia_auc
+Centralised LR,none (no DP),0.97 ± 0.01,0.928 ± 0.016,0.499 ± 0.02
+Local-only LR,none (no DP),0.964 ± 0.016,0.923 ± 0.021,
+Federated LR,none (no DP),0.969 ± 0.01,0.926 ± 0.019,0.498 ± 0.02
+Federated DP-LR (diffprivlib),0.5,0.814 ± 0.051,0.803 ± 0.054,0.498 ± 0.029
+Federated DP-LR (diffprivlib),1.0,0.883 ± 0.026,0.868 ± 0.015,0.493 ± 0.035
+Federated DP-LR (diffprivlib),5.0,0.962 ± 0.014,0.921 ± 0.025,0.493 ± 0.02
+Federated DP-LR (diffprivlib),10.0,0.965 ± 0.013,0.925 ± 0.019,0.496 ± 0.019
+FedAvg NN (adam),none (no DP),0.966 ± 0.013,0.913 ± 0.027,0.507 ± 0.018
+FedAvg NN + DP-SGD (adam),0.5,0.674 ± 0.247,0.669 ± 0.253,0.502 ± 0.009
+FedAvg NN + DP-SGD (adam),1.0,0.727 ± 0.237,0.669 ± 0.253,0.505 ± 0.011
+FedAvg NN + DP-SGD (adam),5.0,0.851 ± 0.115,0.669 ± 0.253,0.499 ± 0.002
+FedAvg NN + DP-SGD (adam),10.0,0.89 ± 0.064,0.669 ± 0.253,0.5 ± 0.005
+FedAvg NN (sgd),none (no DP),0.577 ± 0.289,0.556 ± 0.309,0.503 ± 0.005
+FedAvg NN + DP-SGD (sgd),0.5,0.577 ± 0.271,0.556 ± 0.309,0.501 ± 0.005
+FedAvg NN + DP-SGD (sgd),1.0,0.582 ± 0.282,0.556 ± 0.309,0.502 ± 0.005
+FedAvg NN + DP-SGD (sgd),5.0,0.578 ± 0.288,0.556 ± 0.309,0.502 ± 0.005
+FedAvg NN + DP-SGD (sgd),10.0,0.578 ± 0.289,0.556 ± 0.309,0.503 ± 0.005
