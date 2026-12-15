@@ -1,0 +1,11 @@
+config,records,seconds,checked,transformations
+"0.2-closeness (0% supp., monotonic)",1983,0.004447915000127978,21,432
+"(0.05,0.15)-presence (5% supp., non-monotonic)",1983,0.04128658600006929,432,432
+"0.2-closeness (0% supp., monotonic)",3966,0.00570477800010849,21,432
+"(0.05,0.15)-presence (5% supp., non-monotonic)",3966,0.08054925600004026,432,432
+"0.2-closeness (0% supp., monotonic)",7932,0.011802106999994066,21,432
+"(0.05,0.15)-presence (5% supp., non-monotonic)",7932,0.18755770799998572,432,432
+"0.2-closeness (0% supp., monotonic)",15864,0.015929674000062732,21,432
+"(0.05,0.15)-presence (5% supp., non-monotonic)",15864,0.3540431210001316,432,432
+"0.2-closeness (0% supp., monotonic)",31728,0.02260923400012871,19,432
+"(0.05,0.15)-presence (5% supp., non-monotonic)",31728,0.8097933500000636,432,432

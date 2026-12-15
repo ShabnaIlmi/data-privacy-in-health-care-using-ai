@@ -1,0 +1,7 @@
+# Patient-level files stay out of git: the full eICU database is credentialed-access,
+# and anonymized releases should only be shared deliberately. Aggregate results are committed.
+data/
+results/releases/
+results/predictions/
+__pycache__/
+*.pyc

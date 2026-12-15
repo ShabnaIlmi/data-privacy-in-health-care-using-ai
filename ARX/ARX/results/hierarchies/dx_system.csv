@@ -1,0 +1,15 @@
+burns/trauma;neuro/trauma;*
+cardiovascular;cardiopulmonary;*
+endocrine;infection/other medical;*
+gastrointestinal;infection/other medical;*
+general;infection/other medical;*
+hematology;infection/other medical;*
+infectious diseases;infection/other medical;*
+neurologic;neuro/trauma;*
+no diagnosis recorded;none;*
+oncology;infection/other medical;*
+pulmonary;cardiopulmonary;*
+renal;infection/other medical;*
+surgery;infection/other medical;*
+toxicology;neuro/trauma;*
+transplant;infection/other medical;*

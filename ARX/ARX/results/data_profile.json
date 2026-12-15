@@ -1,0 +1,51 @@
+{
+  "admissions": 1983,
+  "patients_note": "cohort.csv has repeat admissions of the same patient",
+  "hospitals": 5,
+  "split": {
+    "train": 1591,
+    "test": 197,
+    "val": 195
+  },
+  "outcome_rate": {
+    "mortality": 0.0751386787695411,
+    "prolonged_los": 0.31265758951084216
+  },
+  "clinical_features": 3504,
+  "qi_distinct": {
+    "age_bin": 5,
+    "gender": 3,
+    "ethnicity": 7,
+    "unittype": 8,
+    "admitsource": 12,
+    "hospitalid": 5
+  },
+  "hierarchy_levels": {
+    "age_bin": 3,
+    "gender": 2,
+    "ethnicity": 4,
+    "unittype": 3,
+    "admitsource": 3,
+    "hospitalid": 2
+  },
+  "search_space": 432,
+  "sensitive_distribution": {
+    "cardiovascular": 640,
+    "no diagnosis recorded": 445,
+    "pulmonary": 206,
+    "gastrointestinal": 154,
+    "neurologic": 146,
+    "endocrine": 141,
+    "renal": 72,
+    "burns/trauma": 49,
+    "infectious diseases": 48,
+    "toxicology": 40,
+    "oncology": 16,
+    "hematology": 15,
+    "surgery": 8,
+    "general": 2,
+    "transplant": 1
+  },
+  "python": "3.13.18",
+  "machine": "x86_64"
+}
