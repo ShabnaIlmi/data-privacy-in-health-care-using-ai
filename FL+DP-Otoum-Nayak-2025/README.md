@@ -46,6 +46,8 @@ are compared at similar privacy.
 
 All scaling and imputation statistics are computed inside each site from its own training data.
 
+Copies of all three datasets, exactly as used, are in [`data/`](data/) with their sources (see `data/README.md`).
+
 ## How to run
 
 1. Open a notebook in Google Colab (File → Upload notebook).
@@ -107,5 +109,6 @@ FL+DP-Otoum-Nayak-2025/
 ├── 5_UCI_Heart_Disease.ipynb
 ├── requirements.txt
 ├── README.md
+├── data/             eicu_demo/, uci_heart_disease/, edinburgh/ (+ sources in data/README.md)
 └── plots/            7 figures + per-seed and summary CSVs per notebook (see plots/README.md)
 ```
