@@ -1,0 +1,4 @@
+partition,n_sites,converged,iterations,rounds,messages,bytes,max_absdiff_beta_vs_real_sites,max_absdiff_se_vs_real_sites
+1 site (pooled),1,True,5,6,17,601828320,6.38378239159465e-16,2.498001805406602e-16
+random 2 sites,2,True,5,6,34,1203656640,1.4988010832439613e-15,1.609823385706477e-15
+5 real sites,5,True,5,6,85,3009141600,0.0,0.0

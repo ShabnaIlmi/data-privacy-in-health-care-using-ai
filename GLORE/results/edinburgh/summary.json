@@ -61,7 +61,7 @@
       "messages": 78,
       "bytes": 66080
     },
-    "fit_seconds": 0.0019564999965950847
+    "fit_seconds": 0.0011260000173933804
   },
   "membership_inference": {
     "n_members": 124,
@@ -71,9 +71,9 @@
   },
   "leakage_demo_all_recovered": true,
   "partition_fit_seconds": {
-    "1 site (pooled)": 0.001989100011996925,
-    "random 2 sites": 0.0019320999854244292,
-    "2 real sites": 0.0018678000196814537
+    "1 site (pooled)": 0.0009510000236332417,
+    "random 2 sites": 0.0010482000070624053,
+    "2 real sites": 0.0010585000272840261
   },
   "paper_reproduction": {
     "all_coefficients_and_se_match_4dp": true,

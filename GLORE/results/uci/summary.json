@@ -61,7 +61,7 @@
       "messages": 148,
       "bytes": 87056
     },
-    "fit_seconds": 0.0015047999913804233
+    "fit_seconds": 0.0015067000058479607
   },
   "membership_inference": {
     "n_members": 92,
@@ -71,8 +71,8 @@
   },
   "leakage_demo_all_recovered": true,
   "partition_fit_seconds": {
-    "1 site (pooled)": 0.0013423999771475792,
-    "random 2 sites": 0.001277300005313009,
-    "4 real sites": 0.0014639999717473984
+    "1 site (pooled)": 0.0007538000354543328,
+    "random 2 sites": 0.0008208000217564404,
+    "4 real sites": 0.000997499970253557
   }
 }

@@ -1,0 +1,93 @@
+{
+  "features": "3539 columns (see vocab)",
+  "n_features": 3539,
+  "ridge_penalty": {
+    "penalty": 30.0,
+    "note": "GLORE extension (not in the paper): server adds the L2 penalty to the summed gradient/Hessian; SE, z and p are from the penalized Hessian and are not valid for inference"
+  },
+  "paper_mode": {
+    "n": 1983,
+    "events": 620,
+    "iterations": 5,
+    "auc": 0.8808800558540222,
+    "hl_equal": 156.91917689148457,
+    "hl_equal_p": 7.04578529283817e-30,
+    "hl_quantile": 156.4957764168518,
+    "hl_quantile_p": 8.637636567439457e-30,
+    "max_absdiff_beta_central": 6.661338147750939e-16,
+    "max_absdiff_se_central": 7.771561172376096e-16
+  },
+  "comparison_mode": {
+    "iterations": 5,
+    "train_in_sample": {
+      "auc": 0.8908926012588199,
+      "hl_equal": 157.6355309861467,
+      "hl_equal_p": 4.99152191119907e-30,
+      "hl_quantile": 157.6355309861467,
+      "hl_quantile_p": 4.99152191119907e-30
+    },
+    "n_sites": 5,
+    "mean_test_auroc": 0.739409446762388,
+    "mean_test_auprc": 0.6047093623945302,
+    "epsilon": "no DP (exact, noise-free)",
+    "local_estimable": 5,
+    "improves_on_local": 5,
+    "significantly_better": 2,
+    "significantly_worse": 0,
+    "pooled_test": {
+      "site": "pooled",
+      "n_train": 1591,
+      "n_train_pos": 510,
+      "n_test": 197,
+      "n_test_pos": 53,
+      "glore_auroc": 0.7223532494758911,
+      "glore_auroc_lo": 0.643166831415781,
+      "glore_auroc_hi": 0.8015396675360011,
+      "glore_auprc": 0.44668705043971774,
+      "glore_accuracy": 0.751269035532995,
+      "glore_f1": 0.449438202247191,
+      "glore_brier": 0.18073017352797555,
+      "glore_hl": 10.580769781378246,
+      "glore_hl_p": 0.22660293676204254
+    },
+    "comms": {
+      "rounds": 12,
+      "messages": 180,
+      "bytes": 3009720056
+    },
+    "fit_seconds": 6.697663000028115
+  },
+  "membership_inference": {
+    "n_members": 197,
+    "n_nonmembers": 197,
+    "attack_auc": 0.5678322038702363,
+    "attack_advantage": 0.15228426395939082
+  },
+  "leakage_demo_all_recovered": true,
+  "partition_fit_seconds": {
+    "1 site (pooled)": 5.233737599977758,
+    "random 2 sites": 5.387804900004994,
+    "5 real sites": 6.187571599963121
+  },
+  "penalty_selection": {
+    "grid": [
+      0.3,
+      1,
+      3,
+      10,
+      30,
+      100,
+      300
+    ],
+    "chosen": 30.0,
+    "rule": "max pooled validation AUROC (distributed AUC)",
+    "local_chosen": {
+      "region1": 1,
+      "region2": 100,
+      "region3": 1,
+      "region4": 10,
+      "region5": 1
+    },
+    "local_rule": "per site, max own validation AUROC"
+  }
+}
