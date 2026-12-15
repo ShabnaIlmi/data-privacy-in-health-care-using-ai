@@ -18,7 +18,7 @@ Original CBFL code adapted from G2Lab/pcfbl (Elhussein & Gursoy, 2023), which re
 - Compared with centralised, single-site and FedAvg on exactly the same test patients
 - Result: all methods near chance (the demo is too small for this cohort)
 
-How to run: see `README.txt` (`python setup_windows.py`, then `run_all.bat`).
+How to run: put the 4 eICU files in `eicu/`, then `run_all.bat` (Windows) or `./run_all.sh` (Mac/Linux). See `README.txt`.
 Results: `evaluation_table.csv`, `evaluation_per_client.csv`, `evaluation_per_split.csv`.
 
 ## 2. Run B - comparison on the shared setup (`runB_group_setup/`)

@@ -11,6 +11,7 @@ from torch.utils.data import Dataset
 import torch.optim as optim
 import argparse
 from sklearn import metrics
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__))).replace('\\', '/') + '/'  # project folder (parent of code/)
 
 #HYPERPARAMETERS
 BATCH_SIZE = 30
@@ -25,7 +26,7 @@ torch.manual_seed(0)
 
 #LOAD DATA
 global PATH_DATA
-PATH_DATA = 'D:/cbfl_demo/task_data/'
+PATH_DATA = ROOT + 'task_data/'
 
 def minmaxscale(column):
  max_, min_ = column.max(), column.min()
@@ -297,13 +298,13 @@ def main():
     
     global PATH
     if modeltype == 'emb':
-        PATH = 'D:/cbfl_demo/emb_task/'
+        PATH = ROOT + 'emb_task/'
     elif modeltype =='cbfl':
-        PATH = 'D:/cbfl_demo/cbfl_task/'
+        PATH = ROOT + 'cbfl_task/'
     elif modeltype =='p_cbfl':
-        PATH = 'D:/cbfl_demo/p_cbfl_task/'
+        PATH = ROOT + 'p_cbfl_task/'
     elif modeltype == 'avg':
-        PATH = 'D:/cbfl_demo/avg_task/'
+        PATH = ROOT + 'avg_task/'
 
     # Load data
     drugs_f, dx_f, physio_f, dem, outcome = load_data(hospid)

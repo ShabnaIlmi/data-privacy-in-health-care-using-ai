@@ -1,3 +1,4 @@
+import sys
 import os
 #!/gpfs/commons/home/aelhussein/anaconda3/envs/pytorch_env/bin/python
 
@@ -17,9 +18,10 @@ from sklearn.cluster import KMeans
 from joblib import dump, load
 from sklearn.metrics.pairwise import cosine_similarity
 from sklearn.cluster import SpectralClustering
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__))).replace('\\', '/') + '/'  # project folder (parent of code/)
 
-PATH_DATA = 'D:/cbfl_demo/task_data/'
-PATH_FL_SCRIPT = 'D:/cbfl_demo/code/'
+PATH_DATA = ROOT + 'task_data/'
+PATH_FL_SCRIPT = ROOT + 'code/'
 N_CLUSTERS = 3
 FT_TYPES = ['meds', 'dx', 'physio']
 DIMS = {'meds':1150, 'dx':251, 'physio': 7}
@@ -158,24 +160,22 @@ def calc_weights(PATH, hospitals, cluster):
 #COORDINATION
 def clear_clients(hosp, model):
     ##clear models from clients
-    command = f'rm {PATH}{hosp}/{model}.pt ' 
-    subprocess.call(command, shell = True)
+    if os.path.exists(f'{PATH}{hosp}/{model}.pt'):
+        os.remove(f'{PATH}{hosp}/{model}.pt')
     return
 
 def run_clients(hosp, model, run, task = None):
     # Windows fix: ProcessPoolExecutor workers re-import this file, so the MODELTYPE global set
     # under __main__ is missing there; read it from the environment instead (set in __main__, like SPLIT).
     modeltype = os.environ['MODELTYPE']
-    command = f'python {PATH_FL_SCRIPT}client_{model}.py -cl={hosp} -rn={run} -tk={task} -mt={modeltype}'
-    command = command.split(' ')
+    command = [sys.executable, f'{PATH_FL_SCRIPT}client_{model}.py'] + f'-cl={hosp} -rn={run} -tk={task} -mt={modeltype}'.split(' ')
     output = subprocess.check_output(command) 
     server_response = output.decode('utf-8').split(' ')
     return server_response
 
 def run_private_clustering(MODELTYPE):
     #run private clustering
-    command = f'python {PATH_FL_SCRIPT}server_private.py -mt={MODELTYPE}'
-    command = command.split(' ')
+    command = [sys.executable, f'{PATH_FL_SCRIPT}server_private.py'] + f'-mt={MODELTYPE}'.split(' ')
     output = subprocess.check_output(command) 
     server_response = output.decode('utf-8').split(' ')
     return server_response
@@ -345,13 +345,13 @@ if __name__ == '__main__':
 
     global PATH
     if MODELTYPE == 'emb':
-        PATH = 'D:/cbfl_demo/emb_task/'
+        PATH = ROOT + 'emb_task/'
     elif MODELTYPE =='cbfl':
-        PATH = 'D:/cbfl_demo/cbfl_task/'
+        PATH = ROOT + 'cbfl_task/'
     elif MODELTYPE =='p_cbfl':
-        PATH = 'D:/cbfl_demo/p_cbfl_task/'
+        PATH = ROOT + 'p_cbfl_task/'
     elif MODELTYPE == 'avg':
-        PATH = 'D:/cbfl_demo/avg_task/'
+        PATH = ROOT + 'avg_task/'
 
 
     for iteration in range(5):

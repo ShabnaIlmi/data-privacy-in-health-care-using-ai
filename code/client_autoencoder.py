@@ -11,6 +11,7 @@ import argparse
 from joblib import dump, load
 from sklearn.cluster import KMeans
 import os
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__))).replace('\\', '/') + '/'  # project folder (parent of code/)
 
 #HYPERPARAMETERS
 BATCH_SIZE = 30
@@ -23,9 +24,9 @@ FT_TYPES = ['meds', 'dx', 'physio']
 
 #LOAD DATA
 global PATH
-PATH = 'D:/cbfl_demo/cbfl_task/'
+PATH = ROOT + 'cbfl_task/'
 global PATH_DATA
-PATH_DATA = 'D:/cbfl_demo/task_data/'
+PATH_DATA = ROOT + 'task_data/'
 
 def minmaxscale(column):
    max_, min_ = column.max(), column.min()

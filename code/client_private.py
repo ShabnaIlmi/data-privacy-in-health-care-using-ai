@@ -9,13 +9,14 @@ from sklearn.metrics.pairwise import cosine_similarity
 from sklearn.preprocessing import normalize
 import itertools
 import os
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__))).replace('\\', '/') + '/'  # project folder (parent of code/)
 
 
 HOSPITALS=[1,2,3]
 EMB_DIM = 36
-PATH_DATA = 'D:/cbfl_demo/task_data/'
-PATH_FL_SCRIPT = 'D:/cbfl_demo/code/'
-PATH = 'D:/cbfl_demo/p_cbfl_task/'
+PATH_DATA = ROOT + 'task_data/'
+PATH_FL_SCRIPT = ROOT + 'code/'
+PATH = ROOT + 'p_cbfl_task/'
 AVAIL_LETTERS = {0: ['A', 'B'], 1: ['C', 'D']}
 
 #get hospital pair combinations

@@ -1,3 +1,4 @@
+import os
 """Group evaluation system for the CBFL part (CM4604 Task 5).
 
 All methods are scored on the SAME 144 test patients per split (5 splits),
@@ -13,8 +14,9 @@ import glob
 import numpy as np
 import pandas as pd
 from sklearn.metrics import roc_auc_score, average_precision_score, brier_score_loss
+ROOT = os.path.dirname(os.path.abspath(__file__)).replace('\\', '/') + '/'  # project folder
 
-BASE = 'D:/cbfl_demo/'
+BASE = ROOT + ''
 pred = pd.concat([pd.read_csv(f) for f in glob.glob(BASE + 'predictions/*.csv')], ignore_index=True)
 names = {'central': 'Centralised', 'single': 'Single-site', 'avg': 'FedAvg', 'cbfl': 'CBFL'}
 

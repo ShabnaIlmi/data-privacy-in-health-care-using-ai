@@ -1,9 +1,11 @@
+import os
 """Fixed train/test splits shared by ALL methods (part of the group evaluation system).
 5 splits; in each, 30% of every client's patients go to test, stratified by death,
 so each client's test set always has deaths in it."""
 import pandas as pd
 from sklearn.model_selection import train_test_split
-D = 'D:/cbfl_demo/task_data/'
+ROOT = os.path.dirname(os.path.abspath(__file__)).replace('\\', '/') + '/'  # project folder
+D = ROOT + 'task_data/'
 m = pd.read_csv(D + 'mortality.csv')
 out = m[['patientunitstayid']].copy()
 for s in range(5):

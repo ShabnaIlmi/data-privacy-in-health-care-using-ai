@@ -16,11 +16,12 @@ import re
 import sys
 import numpy as np
 import pandas as pd
+ROOT = os.path.dirname(os.path.abspath(__file__)).replace('\\', '/') + '/'  # project folder
 
 pd.options.mode.chained_assignment = None
 
-RAW = sys.argv[1] if len(sys.argv) > 1 else 'D:/cbfl_demo/eicu/'
-BASE = sys.argv[2] if len(sys.argv) > 2 else 'D:/cbfl_demo/'
+RAW = sys.argv[1] if len(sys.argv) > 1 else ROOT + 'eicu/'
+BASE = sys.argv[2] if len(sys.argv) > 2 else ROOT + ''
 N_CLIENTS = 3
 SEED = 1
 SAVE = BASE + 'task_data/'

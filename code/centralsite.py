@@ -15,12 +15,13 @@ from collections import OrderedDict
 from sklearn.cluster import KMeans
 from joblib import dump, load
 from sklearn import metrics
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__))).replace('\\', '/') + '/'  # project folder (parent of code/)
 
 
 
-PATH = 'D:/cbfl_demo/central_task/'
-PATH_DATA = 'D:/cbfl_demo/task_data/'
-PATH_FL_SCRIPT = 'D:/cbfl_demo/code/'
+PATH = ROOT + 'central_task/'
+PATH_DATA = ROOT + 'task_data/'
+PATH_FL_SCRIPT = ROOT + 'code/'
 FT_TYPES = ['meds', 'dx', 'physio']
 DIMS = {'meds':1150, 'dx':251, 'physio': 7}
 

@@ -3,8 +3,9 @@ patient-level predictions, so AUROC, AUPRC, Brier and per-client results are com
 import os
 import numpy as np
 import pandas as pd
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__))).replace('\\', '/') + '/'  # project folder (parent of code/)
 
-BASE = 'D:/cbfl_demo/'
+BASE = ROOT + ''
 _last = {'ids': None}
 
 def split_indices(outcome):

@@ -4,9 +4,9 @@ cd /d "%~dp0"
 rem run_all.log holds the timing lines evaluate.py reads ("<step> done HH:MM:SS in Ns"), same format as run_all.sh
 call :stamp
 echo start %NOW_T%> run_all.log
-echo === python prep_demo.py "D:/cbfl_demo/eicu/" "D:/cbfl_demo/" ===
-python prep_demo.py "D:/cbfl_demo/eicu/" "D:/cbfl_demo/"
-if errorlevel 1 (echo FAILED at: python prep_demo.py "D:/cbfl_demo/eicu/" "D:/cbfl_demo/" & pause & exit /b 1)
+echo === python prep_demo.py ===
+python prep_demo.py
+if errorlevel 1 (echo FAILED at: python prep_demo.py & pause & exit /b 1)
 echo === python make_splits.py ===
 python make_splits.py
 if errorlevel 1 (echo FAILED at: python make_splits.py & pause & exit /b 1)

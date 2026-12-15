@@ -16,16 +16,19 @@ EVALUATION SYSTEM (share these 3 files with the group)
                    Cost     rounds, MB sent, training time | Privacy  what leaves each client
 OUTPUT  evaluation_table.csv, evaluation_per_split.csv, evaluation_per_client.csv
 
-RUN ORDER
-  python3 prep_demo.py <folder with the 4 csv.gz> <output folder>
-  python3 make_splits.py
-  cd code; python3 cbfl_server_autoencoder.py; cd ..
-  ./run_all.sh        (centralised, single-site x3, FedAvg, CBFL; 5 splits each)
-  python3 evaluate.py
-(Edit the /home/claude/cbfl_demo/ paths in the .py files to your own folder.)
+HOW TO RUN (any folder, any computer)
+  pip install torch scikit-learn pandas joblib
+  Put patient, medication, diagnosis, physicalExam (.csv.gz) in eicu/ inside this folder.
+  Windows:      run_all.bat
+  Mac/Linux:    ./run_all.sh
+  Both run: prep_demo.py, make_splits.py, code/cbfl_server_autoencoder.py, centralsite.py,
+  singlesite.py x3, server.py -mt avg, server.py -mt cbfl, evaluate.py (about 30-45 min).
+  All paths are worked out from each script's own location, so no paths need editing.
 
 CHANGES FROM THE ORIGINAL CODE
-  local paths; 3 clients; demo feature sizes; pandas-2 fix in server.py calc_weights;
+  paths relative to the project folder; clients started with the current Python and an argument
+  list (works on Windows and with spaces in paths); model type passed to clients through an
+  environment variable (Windows); old model files deleted with os.remove instead of rm; 3 clients; demo feature sizes; pandas-2 fix in server.py calc_weights;
   MIN_PATIENTS=10 training guard and empty-train-set fix in client_prediction.py;
   original "rerun if AUC <= 0.5" rule switched off so every run is reported;
   original random splits replaced by the shared fixed splits; predictions saved;

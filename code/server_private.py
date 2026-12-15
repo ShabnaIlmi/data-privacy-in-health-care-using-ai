@@ -1,3 +1,4 @@
+import sys
 #!/gpfs/commons/home/aelhussein/anaconda3/envs/pytorch_env/bin/python
 
 import pandas as pd
@@ -16,13 +17,14 @@ import torch.nn.functional as F
 from torch.utils.data import Dataset
 import torch.optim as optim
 from collections import OrderedDict
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__))).replace('\\', '/') + '/'  # project folder (parent of code/)
 
 HOSPITALS=[1,2,3]
 NPATIENTS = 250
 EMB_DIM = 36
 N_CLUSTERS = 3
-PATH_DATA = 'D:/cbfl_demo/task_data/'
-PATH_FL_SCRIPT = 'D:/cbfl_demo/code/'
+PATH_DATA = ROOT + 'task_data/'
+PATH_FL_SCRIPT = ROOT + 'code/'
 FT_TYPES = ['meds', 'dx', 'physio']
 DIMS = {'meds':1150, 'dx':251, 'physio': 7}
 EPOCHS = 20
@@ -99,13 +101,12 @@ def runFedAvg(hospitals, model, feat):
 #COORDINATION
 def clear_clients(hosp, model):
     ##clear models from clients
-    command = f'rm {PATH}{hosp}/{model}.pt ' 
-    subprocess.call(command, shell = True)
+    if os.path.exists(f'{PATH}{hosp}/{model}.pt'):
+        os.remove(f'{PATH}{hosp}/{model}.pt')
     return
 
 def run_clients(hosp, model, run):
-    command = f'python {PATH_FL_SCRIPT}client_{model}.py -cl={hosp} -rn={run}'
-    command = command.split(' ')
+    command = [sys.executable, f'{PATH_FL_SCRIPT}client_{model}.py'] + f'-cl={hosp} -rn={run}'.split(' ')
     output = subprocess.check_output(command) 
     server_response = output.decode('utf-8').split(' ')
     return server_response
@@ -206,8 +207,7 @@ def privateDotproduct():
     return dotproducts
 
 def run_clients(hosp, task):
-    command = f'python {PATH_FL_SCRIPT}client_private.py -cl={hosp} -tk={task}'
-    command = command.split(' ')
+    command = [sys.executable, f'{PATH_FL_SCRIPT}client_private.py'] + f'-cl={hosp} -tk={task}'.split(' ')
     output = subprocess.check_output(command) 
     server_response = output.decode('utf-8').split(' ')
     return server_response
@@ -302,8 +302,8 @@ if __name__ == '__main__':
 
     global PATH
     if MODELTYPE == 'emb':
-        PATH = 'D:/cbfl_demo/emb_task/'
+        PATH = ROOT + 'emb_task/'
     elif MODELTYPE =='p_cbfl':
-        PATH = 'D:/cbfl_demo/p_cbfl_task/'
+        PATH = ROOT + 'p_cbfl_task/'
         
     main()

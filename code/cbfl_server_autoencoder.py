@@ -1,3 +1,4 @@
+import sys
 #!/gpfs/commons/home/aelhussein/anaconda3/envs/pytorch_env/bin/python
 
 import pandas as pd
@@ -16,12 +17,13 @@ from sklearn.cluster import KMeans
 from joblib import dump, load
 from sklearn.metrics.pairwise import cosine_similarity
 import os
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__))).replace('\\', '/') + '/'  # project folder (parent of code/)
 
 
 global PATH
-PATH = 'D:/cbfl_demo/cbfl_task/'
-PATH_DATA = 'D:/cbfl_demo/task_data/'
-PATH_FL_SCRIPT = 'D:/cbfl_demo/code/'
+PATH = ROOT + 'cbfl_task/'
+PATH_DATA = ROOT + 'task_data/'
+PATH_FL_SCRIPT = ROOT + 'code/'
 N_CLUSTERS = 3
 FT_TYPES = ['meds', 'dx', 'physio']
 DIMS = {'meds':1150, 'dx':251, 'physio': 7}
@@ -111,13 +113,12 @@ def run_kmeans(hospitals):
 #COORDINATION
 def clear_clients(hosp, model):
     ##clear models from clients
-    command = f'rm {PATH}{hosp}/{model}.pt ' 
-    subprocess.call(command, shell = True)
+    if os.path.exists(f'{PATH}{hosp}/{model}.pt'):
+        os.remove(f'{PATH}{hosp}/{model}.pt')
     return
 
 def run_clients(hosp, model, run):
-    command = f'python {PATH_FL_SCRIPT}client_{model}.py -cl={hosp} -rn={run}'
-    command = command.split(' ')
+    command = [sys.executable, f'{PATH_FL_SCRIPT}client_{model}.py'] + f'-cl={hosp} -rn={run}'.split(' ')
     output = subprocess.check_output(command) 
     server_response = output.decode('utf-8').split(' ')
     return server_response
