@@ -1,0 +1,5 @@
+Method,AUROC,AUPRC,Brier,Worst-client AUROC,Comm. rounds,Data sent (MB),Train time per run (s),What leaves each client
+Centralised,0.523 ± 0.025,0.094 ± 0.010,0.106 ± 0.021,-,0,all raw records once,11,Raw patient records
+Single-site,0.546 ± 0.047,0.102 ± 0.020,0.143 ± 0.022,0.353 ± 0.146,0,0,13,Nothing
+FedAvg,0.583 ± 0.037,0.147 ± 0.037,0.087 ± 0.007,0.377 ± 0.099,15,55.2,216,Model weights
+CBFL,0.521 ± 0.038,0.135 ± 0.032,0.140 ± 0.091,0.358 ± 0.100,16,185.2,251,"Encoder weights, one average embedding per client, community model weights"
