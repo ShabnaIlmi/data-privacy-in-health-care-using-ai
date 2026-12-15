@@ -7,7 +7,9 @@
       "batch": 256,
       "hidden": 0
     },
-    "train_time_sec": 4.3
+    "train_time_sec": 12.1,
+    "mia_auc": 0.6695,
+    "mia_advantage": 0.2437
   },
   "central": {
     "mean_test_auroc": 0.7137041063511651,
@@ -17,7 +19,9 @@
       "batch": 256,
       "hidden": 0
     },
-    "train_time_sec": 2.9
+    "train_time_sec": 8.5,
+    "mia_auc": 0.5826,
+    "mia_advantage": 0.1624
   },
   "fedavg": {
     "mean_test_auroc": 0.7034782646547353,
@@ -27,7 +31,9 @@
       "batch": 64,
       "hidden": 0
     },
-    "train_time_sec": 5.0
+    "train_time_sec": 14.3,
+    "mia_auc": 0.5537,
+    "mia_advantage": 0.1269
   },
   "cbfl": {
     "mean_test_auroc": 0.6798717513423396,
@@ -38,7 +44,7 @@
       "hidden": 0,
       "K": 2
     },
-    "train_time_sec": 17.8,
+    "train_time_sec": 57.0,
     "community_sizes_train": {
       "1": [
         194,
@@ -67,7 +73,9 @@
     "improves_on_local": 3,
     "communication_MB": 596.41,
     "fedavg_communication_MB": 4.25,
-    "shared_by_each_client": "autoencoder weights, one average encoding (50 numbers), community model weights"
+    "shared_by_each_client": "autoencoder weights, one average encoding (50 numbers), community model weights",
+    "mia_auc": 0.5125,
+    "mia_advantage": 0.0609
   },
   "rounds": {
     "target_mean_val_auroc": 0.7086,
