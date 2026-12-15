@@ -28,3 +28,6 @@ __pycache__/
 
 # Zips
 *.zip
+# Run B: data rebuilt by preprocess_eicu.py and run logs
+runB_group_setup/data_demo/
+runB_group_setup/sens/*.log

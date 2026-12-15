@@ -1,0 +1,12 @@
+CBFL sensitivity analysis - plan written BEFORE running (created 2026-12-14 16:13 +0530)
+Task: prolonged_los (group main task). Data, split, model, FedAvg schedule (30 rounds) and
+evaluation unchanged (group pfohl code). Baseline: FedAvg 0.703 mean test AUROC.
+
+Settings tried (all combinations, 27 in total):
+  K (communities)          : 2, 3, 4
+  autoencoder rounds       : 1, 5, 10
+  autoencoder masking noise: 0.1, 0.2, 0.3
+Within each setting, lr and batch size are chosen on VALIDATION AUROC (same rule as the group).
+Every setting's test AUROC is reported, good or bad.
+Reported: mean test AUROC, mean test AUPRC, mean validation AUROC, number of clients where CBFL > FedAvg.
+Headline setting = the one with the best VALIDATION AUROC (never chosen on test).

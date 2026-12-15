@@ -1,0 +1,151 @@
+{
+  "local": {
+    "mean_test_auroc": 0.5440499369911135,
+    "mean_test_auprc": 0.3516659917761749,
+    "hyperparameters": {
+      "lr": 0.01,
+      "batch": 256,
+      "hidden": 0
+    },
+    "train_time_sec": 4.3
+  },
+  "central": {
+    "mean_test_auroc": 0.7137041063511651,
+    "mean_test_auprc": 0.5555169857320098,
+    "hyperparameters": {
+      "lr": 0.01,
+      "batch": 256,
+      "hidden": 0
+    },
+    "train_time_sec": 2.4
+  },
+  "fedavg": {
+    "mean_test_auroc": 0.7034782646547353,
+    "mean_test_auprc": 0.5790079328991085,
+    "hyperparameters": {
+      "lr": 0.01,
+      "batch": 64,
+      "hidden": 0
+    },
+    "train_time_sec": 4.5
+  },
+  "cbfl": {
+    "mean_test_auroc": 0.6414366896719839,
+    "mean_test_auprc": 0.4932721752164503,
+    "hyperparameters": {
+      "lr": 0.01,
+      "batch": 256,
+      "hidden": 0,
+      "K": 4
+    },
+    "train_time_sec": 25.8,
+    "community_sizes_train": {
+      "1": [
+        129,
+        215,
+        41,
+        123
+      ],
+      "2": [
+        9,
+        39,
+        18,
+        29
+      ],
+      "3": [
+        153,
+        196,
+        46,
+        94
+      ],
+      "4": [
+        20,
+        80,
+        11,
+        39
+      ],
+      "5": [
+        63,
+        125,
+        53,
+        108
+      ]
+    },
+    "improves_on_fedavg": 2,
+    "significantly_better_than_fedavg": 0,
+    "significantly_worse_than_fedavg": 1,
+    "improves_on_local": 3,
+    "communication_MB": 604.91,
+    "fedavg_communication_MB": 4.25,
+    "shared_by_each_client": "autoencoder weights, one average encoding (50 numbers), community model weights"
+  },
+  "rounds": {
+    "target_mean_val_auroc": 0.7086,
+    "fedavg_rounds_to_target": 3,
+    "cbfl_rounds_to_target": 9,
+    "fedavg_curve": [
+      0.6148,
+      0.6995,
+      0.7225,
+      0.7334,
+      0.7303,
+      0.7342,
+      0.7428,
+      0.7459,
+      0.7357,
+      0.7278,
+      0.7298,
+      0.7315,
+      0.7316,
+      0.7339,
+      0.7278,
+      0.7191,
+      0.7113,
+      0.7037,
+      0.7139,
+      0.712,
+      0.7152,
+      0.7094,
+      0.6934,
+      0.7138,
+      0.7144,
+      0.708,
+      0.689,
+      0.6882,
+      0.6974,
+      0.6969
+    ],
+    "cbfl_curve": [
+      0.5179,
+      0.6161,
+      0.6433,
+      0.6532,
+      0.6848,
+      0.6947,
+      0.7065,
+      0.6987,
+      0.7112,
+      0.7048,
+      0.7148,
+      0.7096,
+      0.7176,
+      0.7047,
+      0.7208,
+      0.7108,
+      0.7206,
+      0.7068,
+      0.72,
+      0.7098,
+      0.7218,
+      0.7082,
+      0.7227,
+      0.7152,
+      0.7262,
+      0.7259,
+      0.7285,
+      0.7268,
+      0.7272,
+      0.7252
+    ]
+  }
+}
