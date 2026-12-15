@@ -1,0 +1,9 @@
+# Versions used in the Colab runs (Python 3.12, CPU)
+numpy
+pandas
+scipy==1.14.1
+scikit-learn==1.5.2
+diffprivlib==0.6.6
+torch
+opacus==1.6.0
+matplotlib

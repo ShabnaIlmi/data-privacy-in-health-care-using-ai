@@ -6,16 +6,16 @@ This repository holds five implementations that trace how privacy-preserving mac
 
 | Folder | Approach | Year |
 |---|---|---|
-| `ARX` | k-anonymity and data anonymisation | 2014 |
-| `DataSHIELD` | Federated analysis without sharing individual records | 2014 |
-| `CBFL` | Federated learning (FedAvg) | 2019 |
+| `ARX` | Data anonymisation (k-anonymity, ℓ-diversity, t-closeness), Prasser et al. | 2014 |
+| `GLORE` | Privacy-preserving distributed logistic regression, Wu et al. | 2012 |
+| `CBFL` | Community-based federated learning, Huang et al. | 2019 |
 | `Pfohl` | Federated learning with differential privacy (DP-SGD), Pfohl et al. | 2019 |
 | `FL+DP-Otoum-Nayak-2025` | Federated learning with differential privacy (diffprivlib and Opacus), Otoum & Nayak | 2025 |
 
 ## Data
 
 - eICU Collaborative Research Database demo v2.0.1 (PhysioNet, open access)
-- UCI Heart Disease and the Edinburgh myocardial infarction data (Otoum & Nayak implementation only)
+- UCI Heart Disease and the Edinburgh myocardial infarction data (GLORE and Otoum & Nayak implementations)
 
 ## Team
 
