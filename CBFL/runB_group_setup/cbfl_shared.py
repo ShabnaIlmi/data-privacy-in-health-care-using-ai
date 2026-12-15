@@ -273,7 +273,20 @@ with open(prefix + "_summary.json", "w") as fh:
     json.dump(summary, fh, indent=2, default=str)
 np.savez_compressed(prefix + "_test_predictions.npz",
                     **{f"{k}_{h.id}": R[k][h.id]["test_pred"] for k in R for h in hosps},
-                    **{f"y_{h.id}": h.ytest for h in hosps})
+                    **{f"y_{h.id}": h.ytest for h in hosps},
+                    **{f"{k}_{h.id}_train": R[k][h.id]["train_pred"] for k in R for h in hosps},
+                    **{f"ytrain_{h.id}": h.ytrain for h in hosps})
+
+# membership-inference attack (mia.py, loss threshold), same for every method
+import mia  # noqa: E402
+for k in ("local", "central", "fedavg", "cbfl"):
+    r = mia.attack(np.concatenate([R[k][h.id]["train_pred"] for h in hosps]),
+                   np.concatenate([h.ytrain for h in hosps]),
+                   np.concatenate([R[k][h.id]["test_pred"] for h in hosps]),
+                   np.concatenate([h.ytest for h in hosps]), seed=A.seed)
+    summary[k].update(mia_auc=round(r["attack_auc"], 4), mia_advantage=round(r["attack_advantage"], 4))
+with open(prefix + "_summary.json", "w") as fh:
+    json.dump(summary, fh, indent=2, default=str)
 pd.DataFrame(dict(round=range(1, A.rounds + 1), fedavg=curve_fed, cbfl=curve_cbfl)).to_csv(
     prefix + "_val_curve.csv", index=False)
 
